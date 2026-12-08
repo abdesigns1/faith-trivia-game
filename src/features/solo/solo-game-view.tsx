@@ -1,0 +1,126 @@
+import type { SoloSnapshot } from "./types";
+import { ResultCelebration } from "./result-celebration";
+
+type Props = {
+  snapshot: SoloSnapshot;
+  seconds: number;
+  busy: boolean;
+  guest: boolean;
+  onSubmit: (optionId: string) => void;
+  onAdvance: () => void;
+  onReplay: () => void;
+  onGames: () => void;
+  onSaveProgress: () => void;
+  room?: boolean;
+};
+
+export function SoloGameView({
+  snapshot,
+  seconds,
+  busy,
+  guest,
+  onSubmit,
+  onAdvance,
+  onReplay,
+  onGames,
+  onSaveProgress,
+  room = false,
+}: Props) {
+  return (
+    <section className="inner-page play-page" aria-live="polite">
+      {snapshot.status === "completed" ? (
+        <div className="result-card">
+          <ResultCelebration />
+          <div className="trophy">★</div>
+          <span className="eyebrow">ROUND COMPLETE</span>
+          <h1>Nice playing!</h1>
+          <p className="result-score">
+            {snapshot.score} <small>points</small>
+          </p>
+          <p>
+            {snapshot.correct_count} of {snapshot.question_count} correct
+          </p>
+          {guest && (
+            <div className="save-callout">
+              <strong>Keep your progress</strong>
+              <p>Create an account for future games. This guest score stays on this device.</p>
+              <button className="arcade-button full" onClick={onSaveProgress}>
+                Save my progress →
+              </button>
+            </div>
+          )}
+          <button className="arcade-button" onClick={onReplay} disabled={busy}>
+            {room ? "Back to games →" : "Play again →"}
+          </button>
+          <button className="text-button" onClick={onGames}>
+            Back to games
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="play-top">
+            <span className="eyebrow">{room ? "GROUP GAME" : "BIBLE GAME · SOLO"}</span>
+            <span className="score-chip">★ {snapshot.score}</span>
+          </div>
+          <div className="round-meta">
+            <span>
+              Question {snapshot.round_index} / {snapshot.question_count}
+            </span>
+            <span className={`timer ${seconds <= 5 ? "timer-low" : ""}`}>
+              {snapshot.status === "reveal" ? "Answer" : `${seconds}s`}
+            </span>
+          </div>
+          <div className="progress-track">
+            <div
+              style={{ width: `${((snapshot.round_index ?? 0) / snapshot.question_count) * 100}%` }}
+            />
+          </div>
+          <div className="question-panel">
+            <span className="question-tag">✦ SCRIPTURE CHALLENGE</span>
+            <h2>{snapshot.prompt}</h2>
+            <div className="options">
+              {snapshot.options?.map((option) => (
+                <button
+                  key={option.id}
+                  className={`option ${snapshot.status === "reveal" && option.id === snapshot.correct_option_id ? "correct" : ""} ${snapshot.status === "reveal" && option.id === snapshot.selected_option_id && option.id !== snapshot.correct_option_id ? "incorrect" : ""} ${snapshot.status === "question_open" && option.id === snapshot.selected_option_id ? "selected" : ""}`}
+                  onClick={() => onSubmit(option.id)}
+                  disabled={
+                    busy ||
+                    snapshot.status !== "question_open" ||
+                    seconds === 0 ||
+                    !!snapshot.selected_option_id
+                  }
+                >
+                  <span className="option-letter">{option.id}</span>
+                  <span>{option.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          {snapshot.status === "reveal" && (
+            <div className="reveal-panel">
+              <strong>
+                {snapshot.selected_option_id
+                  ? snapshot.points
+                    ? "Correct! +100 points"
+                    : "Good try!"
+                  : "Time is up!"}
+              </strong>
+              <p>{snapshot.explanation}</p>
+              <span>{snapshot.source_reference}</span>
+              {room ? (
+                <p>Next question starts for everyone automatically…</p>
+              ) : (
+                <button className="arcade-button full" onClick={onAdvance} disabled={busy}>
+                  {snapshot.round_index === snapshot.question_count
+                    ? "See results →"
+                    : "Next question →"}
+                </button>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

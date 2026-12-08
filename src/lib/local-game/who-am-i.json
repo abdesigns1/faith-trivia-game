@@ -1,0 +1,172 @@
+[
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I obeyed a warning before a great flood.",
+      "I built a huge vessel for my family and animals.",
+      "A rainbow marked God's covenant after I left it."
+    ],
+    "options": [
+      { "id": "A", "label": "Moses" },
+      { "id": "B", "label": "Noah" },
+      { "id": "C", "label": "Abraham" },
+      { "id": "D", "label": "Elijah" }
+    ],
+    "answer": "B",
+    "reference": "Genesis 6–9",
+    "explanation": "Noah built the ark and survived the flood."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I was raised in Egypt, away from my birth family.",
+      "I saw a bush that burned without being consumed.",
+      "I led Israel out of Egypt."
+    ],
+    "options": [
+      { "id": "A", "label": "Joseph" },
+      { "id": "B", "label": "Joshua" },
+      { "id": "C", "label": "Moses" },
+      { "id": "D", "label": "Aaron" }
+    ],
+    "answer": "C",
+    "reference": "Exodus 2–14",
+    "explanation": "Moses led the exodus from Egypt."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "My brothers sold me away from home.",
+      "I explained dreams in a foreign court.",
+      "I became a ruler in Egypt under Pharaoh."
+    ],
+    "options": [
+      { "id": "A", "label": "Joseph" },
+      { "id": "B", "label": "Daniel" },
+      { "id": "C", "label": "Benjamin" },
+      { "id": "D", "label": "Samuel" }
+    ],
+    "answer": "A",
+    "reference": "Genesis 37–41",
+    "explanation": "Joseph interpreted Pharaoh's dreams and governed Egypt."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I was the youngest son in my family.",
+      "I played music for a king.",
+      "I faced Goliath with a sling."
+    ],
+    "options": [
+      { "id": "A", "label": "Saul" },
+      { "id": "B", "label": "Jonathan" },
+      { "id": "C", "label": "David" },
+      { "id": "D", "label": "Solomon" }
+    ],
+    "answer": "C",
+    "reference": "1 Samuel 16–17",
+    "explanation": "David played for Saul and defeated Goliath."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I received a call to go to a distant city.",
+      "I fled by boat instead.",
+      "A great fish swallowed me."
+    ],
+    "options": [
+      { "id": "A", "label": "Elijah" },
+      { "id": "B", "label": "Jonah" },
+      { "id": "C", "label": "Isaiah" },
+      { "id": "D", "label": "Jeremiah" }
+    ],
+    "answer": "B",
+    "reference": "Jonah 1–2",
+    "explanation": "Jonah fled from his mission to Nineveh."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I served in a foreign royal court.",
+      "I continued to pray despite a royal decree.",
+      "I survived a night among lions."
+    ],
+    "options": [
+      { "id": "A", "label": "Daniel" },
+      { "id": "B", "label": "Nehemiah" },
+      { "id": "C", "label": "Ezra" },
+      { "id": "D", "label": "Elisha" }
+    ],
+    "answer": "A",
+    "reference": "Daniel 6",
+    "explanation": "Daniel survived the lions' den."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I was a tax collector.",
+      "I wanted to see Jesus as he passed through town.",
+      "I climbed a sycamore tree."
+    ],
+    "options": [
+      { "id": "A", "label": "Matthew" },
+      { "id": "B", "label": "Zacchaeus" },
+      { "id": "C", "label": "Nicodemus" },
+      { "id": "D", "label": "Bartimaeus" }
+    ],
+    "answer": "B",
+    "reference": "Luke 19:1–10",
+    "explanation": "Zacchaeus climbed a tree to see Jesus."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I was one of Jesus' close disciples.",
+      "I stepped out of a boat toward Jesus.",
+      "Before the rooster crowed, I denied knowing him three times."
+    ],
+    "options": [
+      { "id": "A", "label": "John" },
+      { "id": "B", "label": "Thomas" },
+      { "id": "C", "label": "Peter" },
+      { "id": "D", "label": "Andrew" }
+    ],
+    "answer": "C",
+    "reference": "Matthew 14:28–31; Luke 22:54–62",
+    "explanation": "Peter walked on water briefly and later denied Jesus."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "My story is told in a book bearing my name.",
+      "I became queen in a foreign kingdom.",
+      "I risked approaching the king to help my people."
+    ],
+    "options": [
+      { "id": "A", "label": "Ruth" },
+      { "id": "B", "label": "Deborah" },
+      { "id": "C", "label": "Esther" },
+      { "id": "D", "label": "Miriam" }
+    ],
+    "answer": "C",
+    "reference": "Esther 2–7",
+    "explanation": "Esther approached the king on behalf of her people."
+  },
+  {
+    "prompt": "Who am I?",
+    "clues": [
+      "I once persecuted followers of Jesus.",
+      "A bright encounter changed me on the road to Damascus.",
+      "I was also called Paul."
+    ],
+    "options": [
+      { "id": "A", "label": "Saul of Tarsus" },
+      { "id": "B", "label": "Barnabas" },
+      { "id": "C", "label": "Silas" },
+      { "id": "D", "label": "Stephen" }
+    ],
+    "answer": "A",
+    "reference": "Acts 9:1–19; 13:9",
+    "explanation": "Saul of Tarsus, also called Paul, met Jesus on the Damascus road."
+  }
+]

@@ -1,0 +1,9 @@
+.next
+node_modules
+package-lock.json
+public/icons
+src/app/apple-icon.png
+src/app/favicon.ico
+docs
+design
+*.md

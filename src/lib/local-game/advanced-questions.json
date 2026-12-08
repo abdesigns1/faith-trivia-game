@@ -1,0 +1,246 @@
+{
+  "medium": [
+    {
+      "prompt": "Which prophet anointed David to become king?",
+      "options": [
+        { "id": "A", "label": "Elijah" },
+        { "id": "B", "label": "Samuel" },
+        { "id": "C", "label": "Nathan" },
+        { "id": "D", "label": "Elisha" }
+      ],
+      "answer": "B",
+      "reference": "1 Samuel 16:1–13",
+      "explanation": "Samuel anointed David at Bethlehem."
+    },
+    {
+      "prompt": "Who led the rebuilding of Jerusalem's walls?",
+      "options": [
+        { "id": "A", "label": "Ezra" },
+        { "id": "B", "label": "Zerubbabel" },
+        { "id": "C", "label": "Nehemiah" },
+        { "id": "D", "label": "Josiah" }
+      ],
+      "answer": "C",
+      "reference": "Nehemiah 2–6",
+      "explanation": "Nehemiah organized the work on the city walls."
+    },
+    {
+      "prompt": "Which king asked God for wisdom to govern his people?",
+      "options": [
+        { "id": "A", "label": "David" },
+        { "id": "B", "label": "Saul" },
+        { "id": "C", "label": "Solomon" },
+        { "id": "D", "label": "Hezekiah" }
+      ],
+      "answer": "C",
+      "reference": "1 Kings 3:5–12",
+      "explanation": "Solomon requested an understanding heart."
+    },
+    {
+      "prompt": "Who married Ruth after acting as her family redeemer?",
+      "options": [
+        { "id": "A", "label": "Boaz" },
+        { "id": "B", "label": "Elimelech" },
+        { "id": "C", "label": "Obed" },
+        { "id": "D", "label": "Jesse" }
+      ],
+      "answer": "A",
+      "reference": "Ruth 4:9–13",
+      "explanation": "Boaz married Ruth and became the father of Obed."
+    },
+    {
+      "prompt": "What was Lydia's trade when Paul met her in Philippi?",
+      "options": [
+        { "id": "A", "label": "Tentmaker" },
+        { "id": "B", "label": "Seller of purple cloth" },
+        { "id": "C", "label": "Potter" },
+        { "id": "D", "label": "Baker" }
+      ],
+      "answer": "B",
+      "reference": "Acts 16:14",
+      "explanation": "Lydia sold purple goods."
+    },
+    {
+      "prompt": "Which prophet saw the Lord in the temple and answered a call to be sent?",
+      "options": [
+        { "id": "A", "label": "Isaiah" },
+        { "id": "B", "label": "Jeremiah" },
+        { "id": "C", "label": "Amos" },
+        { "id": "D", "label": "Hosea" }
+      ],
+      "answer": "A",
+      "reference": "Isaiah 6:1–8",
+      "explanation": "Isaiah received his commission in a temple vision."
+    },
+    {
+      "prompt": "Which woman was Timothy's mother?",
+      "options": [
+        { "id": "A", "label": "Lois" },
+        { "id": "B", "label": "Eunice" },
+        { "id": "C", "label": "Priscilla" },
+        { "id": "D", "label": "Lydia" }
+      ],
+      "answer": "B",
+      "reference": "2 Timothy 1:5",
+      "explanation": "Eunice was Timothy's mother; Lois was his grandmother."
+    },
+    {
+      "prompt": "Who guided the Ethiopian official to understand Isaiah and then baptized him?",
+      "options": [
+        { "id": "A", "label": "Peter" },
+        { "id": "B", "label": "Paul" },
+        { "id": "C", "label": "Philip" },
+        { "id": "D", "label": "Stephen" }
+      ],
+      "answer": "C",
+      "reference": "Acts 8:26–39",
+      "explanation": "Philip explained the passage and baptized the official."
+    },
+    {
+      "prompt": "Which disciple was known for bringing his brother Simon to Jesus?",
+      "options": [
+        { "id": "A", "label": "Andrew" },
+        { "id": "B", "label": "James" },
+        { "id": "C", "label": "Thomas" },
+        { "id": "D", "label": "Philip" }
+      ],
+      "answer": "A",
+      "reference": "John 1:40–42",
+      "explanation": "Andrew brought Simon Peter to Jesus."
+    },
+    {
+      "prompt": "Who was chosen to lead the people after Moses died?",
+      "options": [
+        { "id": "A", "label": "Aaron" },
+        { "id": "B", "label": "Caleb" },
+        { "id": "C", "label": "Joshua" },
+        { "id": "D", "label": "Gideon" }
+      ],
+      "answer": "C",
+      "reference": "Joshua 1:1–2",
+      "explanation": "Joshua succeeded Moses as leader."
+    }
+  ],
+  "hard": [
+    {
+      "prompt": "Which judge made a vow that later involved his daughter?",
+      "options": [
+        { "id": "A", "label": "Gideon" },
+        { "id": "B", "label": "Jephthah" },
+        { "id": "C", "label": "Samson" },
+        { "id": "D", "label": "Ehud" }
+      ],
+      "answer": "B",
+      "reference": "Judges 11:30–40",
+      "explanation": "Jephthah made a rash vow before battle."
+    },
+    {
+      "prompt": "Which prophet saw a vision of a valley of dry bones?",
+      "options": [
+        { "id": "A", "label": "Ezekiel" },
+        { "id": "B", "label": "Daniel" },
+        { "id": "C", "label": "Zechariah" },
+        { "id": "D", "label": "Jeremiah" }
+      ],
+      "answer": "A",
+      "reference": "Ezekiel 37:1–14",
+      "explanation": "Ezekiel received the vision of dry bones."
+    },
+    {
+      "prompt": "Which king was told that fifteen years would be added to his life?",
+      "options": [
+        { "id": "A", "label": "Josiah" },
+        { "id": "B", "label": "Manasseh" },
+        { "id": "C", "label": "Hezekiah" },
+        { "id": "D", "label": "Uzziah" }
+      ],
+      "answer": "C",
+      "reference": "2 Kings 20:1–6",
+      "explanation": "Hezekiah received fifteen more years."
+    },
+    {
+      "prompt": "Who was appointed to serve as Israel's first high priest?",
+      "options": [
+        { "id": "A", "label": "Moses" },
+        { "id": "B", "label": "Aaron" },
+        { "id": "C", "label": "Eleazar" },
+        { "id": "D", "label": "Phinehas" }
+      ],
+      "answer": "B",
+      "reference": "Exodus 28:1",
+      "explanation": "Aaron was called to serve as priest."
+    },
+    {
+      "prompt": "Which silversmith stirred up opposition to Paul in Ephesus?",
+      "options": [
+        { "id": "A", "label": "Alexander" },
+        { "id": "B", "label": "Demetrius" },
+        { "id": "C", "label": "Tertullus" },
+        { "id": "D", "label": "Sceva" }
+      ],
+      "answer": "B",
+      "reference": "Acts 19:23–27",
+      "explanation": "Demetrius was a silversmith whose trade was threatened."
+    },
+    {
+      "prompt": "On which island did Paul arrive after a shipwreck?",
+      "options": [
+        { "id": "A", "label": "Crete" },
+        { "id": "B", "label": "Cyprus" },
+        { "id": "C", "label": "Malta" },
+        { "id": "D", "label": "Patmos" }
+      ],
+      "answer": "C",
+      "reference": "Acts 28:1",
+      "explanation": "The survivors learned the island was Malta."
+    },
+    {
+      "prompt": "Which couple explained God's way more accurately to Apollos?",
+      "options": [
+        { "id": "A", "label": "Ananias and Sapphira" },
+        { "id": "B", "label": "Aquila and Priscilla" },
+        { "id": "C", "label": "Zechariah and Elizabeth" },
+        { "id": "D", "label": "Filemon and Apphia" }
+      ],
+      "answer": "B",
+      "reference": "Acts 18:24–26",
+      "explanation": "Aquila and Priscilla taught Apollos privately."
+    },
+    {
+      "prompt": "Which prophet confronted David after his actions toward Bathsheba and Uriah?",
+      "options": [
+        { "id": "A", "label": "Nathan" },
+        { "id": "B", "label": "Samuel" },
+        { "id": "C", "label": "Gad" },
+        { "id": "D", "label": "Ahijah" }
+      ],
+      "answer": "A",
+      "reference": "2 Samuel 12:1–7",
+      "explanation": "Nathan told David a parable and confronted him."
+    },
+    {
+      "prompt": "Who was chosen to replace Judas among the twelve apostles?",
+      "options": [
+        { "id": "A", "label": "Barnabas" },
+        { "id": "B", "label": "Matthias" },
+        { "id": "C", "label": "Silas" },
+        { "id": "D", "label": "Stephen" }
+      ],
+      "answer": "B",
+      "reference": "Acts 1:23–26",
+      "explanation": "Matthias was counted with the eleven apostles."
+    },
+    {
+      "prompt": "Which apostle was also called Didymus?",
+      "options": [
+        { "id": "A", "label": "Thomas" },
+        { "id": "B", "label": "Philip" },
+        { "id": "C", "label": "Bartholomew" },
+        { "id": "D", "label": "Andrew" }
+      ],
+      "answer": "A",
+      "reference": "John 11:16",
+      "explanation": "Thomas was called Didymus, meaning twin."
+    }
+  ]
+}

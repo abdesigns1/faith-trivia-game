@@ -1,0 +1,722 @@
+[
+  {
+    "prompt": "Who built the ark before the flood?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Moses"
+      },
+      {
+        "id": "B",
+        "label": "Noah"
+      },
+      {
+        "id": "C",
+        "label": "Abraham"
+      },
+      {
+        "id": "D",
+        "label": "Elijah"
+      }
+    ],
+    "answer": "B",
+    "reference": "Genesis 6:13-22",
+    "explanation": "God instructed Noah to build the ark."
+  },
+  {
+    "prompt": "In which river was baby Moses placed in a basket?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Jordan"
+      },
+      {
+        "id": "B",
+        "label": "Nile"
+      },
+      {
+        "id": "C",
+        "label": "Euphrates"
+      },
+      {
+        "id": "D",
+        "label": "Tigris"
+      }
+    ],
+    "answer": "B",
+    "reference": "Exodus 2:1-5",
+    "explanation": "Moses was placed among the reeds by the Nile."
+  },
+  {
+    "prompt": "Which sea did the Israelites cross after leaving Egypt?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Dead Sea"
+      },
+      {
+        "id": "B",
+        "label": "Sea of Galilee"
+      },
+      {
+        "id": "C",
+        "label": "Red Sea"
+      },
+      {
+        "id": "D",
+        "label": "Mediterranean Sea"
+      }
+    ],
+    "answer": "C",
+    "reference": "Exodus 14:21-22",
+    "explanation": "The waters of the Red Sea were divided for the Israelites."
+  },
+  {
+    "prompt": "Who defeated Goliath with a sling and stone?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Saul"
+      },
+      {
+        "id": "B",
+        "label": "Jonathan"
+      },
+      {
+        "id": "C",
+        "label": "David"
+      },
+      {
+        "id": "D",
+        "label": "Samuel"
+      }
+    ],
+    "answer": "C",
+    "reference": "1 Samuel 17:48-50",
+    "explanation": "David struck Goliath with a stone from his sling."
+  },
+  {
+    "prompt": "Which prophet was swallowed by a great fish?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Elijah"
+      },
+      {
+        "id": "B",
+        "label": "Jonah"
+      },
+      {
+        "id": "C",
+        "label": "Isaiah"
+      },
+      {
+        "id": "D",
+        "label": "Jeremiah"
+      }
+    ],
+    "answer": "B",
+    "reference": "Jonah 1:17",
+    "explanation": "A great fish swallowed Jonah after he was thrown into the sea."
+  },
+  {
+    "prompt": "At Cana, what did Jesus turn water into?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Milk"
+      },
+      {
+        "id": "B",
+        "label": "Oil"
+      },
+      {
+        "id": "C",
+        "label": "Wine"
+      },
+      {
+        "id": "D",
+        "label": "Honey"
+      }
+    ],
+    "answer": "C",
+    "reference": "John 2:1-11",
+    "explanation": "At the wedding in Cana, the water became wine."
+  },
+  {
+    "prompt": "How many apostles did Jesus appoint?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Seven"
+      },
+      {
+        "id": "B",
+        "label": "Ten"
+      },
+      {
+        "id": "C",
+        "label": "Twelve"
+      },
+      {
+        "id": "D",
+        "label": "Fourteen"
+      }
+    ],
+    "answer": "C",
+    "reference": "Mark 3:13-19",
+    "explanation": "Jesus appointed twelve apostles."
+  },
+  {
+    "prompt": "Which disciple denied knowing Jesus three times?",
+    "options": [
+      {
+        "id": "A",
+        "label": "John"
+      },
+      {
+        "id": "B",
+        "label": "Peter"
+      },
+      {
+        "id": "C",
+        "label": "Thomas"
+      },
+      {
+        "id": "D",
+        "label": "Andrew"
+      }
+    ],
+    "answer": "B",
+    "reference": "Luke 22:54-62",
+    "explanation": "Peter denied Jesus three times before the rooster crowed."
+  },
+  {
+    "prompt": "Who baptized Jesus in the Jordan River?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Peter"
+      },
+      {
+        "id": "B",
+        "label": "John the Baptist"
+      },
+      {
+        "id": "C",
+        "label": "Philip"
+      },
+      {
+        "id": "D",
+        "label": "James"
+      }
+    ],
+    "answer": "B",
+    "reference": "Matthew 3:13-17",
+    "explanation": "John the Baptist baptized Jesus in the Jordan."
+  },
+  {
+    "prompt": "Who is named as the first man in Genesis?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Abel"
+      },
+      {
+        "id": "B",
+        "label": "Adam"
+      },
+      {
+        "id": "C",
+        "label": "Noah"
+      },
+      {
+        "id": "D",
+        "label": "Seth"
+      }
+    ],
+    "answer": "B",
+    "reference": "Genesis 2:7",
+    "explanation": "Genesis describes God forming Adam from the dust."
+  },
+  {
+    "prompt": "Who is named as the first woman in Genesis?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Sarah"
+      },
+      {
+        "id": "B",
+        "label": "Rebekah"
+      },
+      {
+        "id": "C",
+        "label": "Eve"
+      },
+      {
+        "id": "D",
+        "label": "Rachel"
+      }
+    ],
+    "answer": "C",
+    "reference": "Genesis 2:21-23; 3:20",
+    "explanation": "Adam named his wife Eve."
+  },
+  {
+    "prompt": "Who interpreted the dreams of Pharaoh in Egypt?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Joseph"
+      },
+      {
+        "id": "B",
+        "label": "Moses"
+      },
+      {
+        "id": "C",
+        "label": "Daniel"
+      },
+      {
+        "id": "D",
+        "label": "Aaron"
+      }
+    ],
+    "answer": "A",
+    "reference": "Genesis 41:14-32",
+    "explanation": "Joseph explained the meaning of Pharaohs dreams."
+  },
+  {
+    "prompt": "Which city walls fell after the Israelites marched around them?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Jerusalem"
+      },
+      {
+        "id": "B",
+        "label": "Jericho"
+      },
+      {
+        "id": "C",
+        "label": "Bethlehem"
+      },
+      {
+        "id": "D",
+        "label": "Nineveh"
+      }
+    ],
+    "answer": "B",
+    "reference": "Joshua 6:12-20",
+    "explanation": "The walls of Jericho fell after the final march and shout."
+  },
+  {
+    "prompt": "Who was thrown into a den of lions?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Daniel"
+      },
+      {
+        "id": "B",
+        "label": "David"
+      },
+      {
+        "id": "C",
+        "label": "Elisha"
+      },
+      {
+        "id": "D",
+        "label": "Nehemiah"
+      }
+    ],
+    "answer": "A",
+    "reference": "Daniel 6:16-23",
+    "explanation": "Daniel was placed in the lions den and survived."
+  },
+  {
+    "prompt": "Which three men were placed in the fiery furnace?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Peter, James, and John"
+      },
+      {
+        "id": "B",
+        "label": "Cain, Abel, and Seth"
+      },
+      {
+        "id": "C",
+        "label": "Shadrach, Meshach, and Abednego"
+      },
+      {
+        "id": "D",
+        "label": "Moses, Aaron, and Hur"
+      }
+    ],
+    "answer": "C",
+    "reference": "Daniel 3:19-27",
+    "explanation": "Shadrach, Meshach, and Abednego survived the furnace."
+  },
+  {
+    "prompt": "Which queen visited Solomon to test his wisdom?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Queen of Sheba"
+      },
+      {
+        "id": "B",
+        "label": "Queen Esther"
+      },
+      {
+        "id": "C",
+        "label": "Queen Vashti"
+      },
+      {
+        "id": "D",
+        "label": "Queen Athaliah"
+      }
+    ],
+    "answer": "A",
+    "reference": "1 Kings 10:1-10",
+    "explanation": "The queen of Sheba came with questions for Solomon."
+  },
+  {
+    "prompt": "Who led Israel after the death of Moses?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Caleb"
+      },
+      {
+        "id": "B",
+        "label": "Joshua"
+      },
+      {
+        "id": "C",
+        "label": "Gideon"
+      },
+      {
+        "id": "D",
+        "label": "Samuel"
+      }
+    ],
+    "answer": "B",
+    "reference": "Joshua 1:1-2",
+    "explanation": "God commissioned Joshua to lead the people after Moses."
+  },
+  {
+    "prompt": "On which creation day were the sun, moon, and stars appointed?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Second"
+      },
+      {
+        "id": "B",
+        "label": "Third"
+      },
+      {
+        "id": "C",
+        "label": "Fourth"
+      },
+      {
+        "id": "D",
+        "label": "Sixth"
+      }
+    ],
+    "answer": "C",
+    "reference": "Genesis 1:14-19",
+    "explanation": "Genesis places the lights in the sky on the fourth day."
+  },
+  {
+    "prompt": "What other name did Saul of Tarsus use?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Peter"
+      },
+      {
+        "id": "B",
+        "label": "Paul"
+      },
+      {
+        "id": "C",
+        "label": "Barnabas"
+      },
+      {
+        "id": "D",
+        "label": "Silas"
+      }
+    ],
+    "answer": "B",
+    "reference": "Acts 13:9",
+    "explanation": "Acts identifies Saul as also called Paul."
+  },
+  {
+    "prompt": "Who climbed a sycamore tree to see Jesus?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Nicodemus"
+      },
+      {
+        "id": "B",
+        "label": "Zacchaeus"
+      },
+      {
+        "id": "C",
+        "label": "Matthew"
+      },
+      {
+        "id": "D",
+        "label": "Bartimaeus"
+      }
+    ],
+    "answer": "B",
+    "reference": "Luke 19:1-4",
+    "explanation": "Zacchaeus climbed the tree because he was short."
+  },
+  {
+    "prompt": "Which sister sat at the feet of Jesus while Martha served?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Mary"
+      },
+      {
+        "id": "B",
+        "label": "Elizabeth"
+      },
+      {
+        "id": "C",
+        "label": "Salome"
+      },
+      {
+        "id": "D",
+        "label": "Joanna"
+      }
+    ],
+    "answer": "A",
+    "reference": "Luke 10:38-42",
+    "explanation": "Mary listened to Jesus while Martha was occupied with serving."
+  },
+  {
+    "prompt": "In the parable, who helped the injured traveler on the road?",
+    "options": [
+      {
+        "id": "A",
+        "label": "A priest"
+      },
+      {
+        "id": "B",
+        "label": "A Levite"
+      },
+      {
+        "id": "C",
+        "label": "A Samaritan"
+      },
+      {
+        "id": "D",
+        "label": "An innkeeper"
+      }
+    ],
+    "answer": "C",
+    "reference": "Luke 10:30-35",
+    "explanation": "The Samaritan stopped and cared for the injured man."
+  },
+  {
+    "prompt": "What filled the disciples on the day of Pentecost?",
+    "options": [
+      {
+        "id": "A",
+        "label": "A cloud of darkness"
+      },
+      {
+        "id": "B",
+        "label": "The Holy Spirit"
+      },
+      {
+        "id": "C",
+        "label": "A flood"
+      },
+      {
+        "id": "D",
+        "label": "A sandstorm"
+      }
+    ],
+    "answer": "B",
+    "reference": "Acts 2:1-4",
+    "explanation": "The disciples were filled with the Holy Spirit."
+  },
+  {
+    "prompt": "Who received the stone tablets of the commandments?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Aaron"
+      },
+      {
+        "id": "B",
+        "label": "Joshua"
+      },
+      {
+        "id": "C",
+        "label": "Moses"
+      },
+      {
+        "id": "D",
+        "label": "Samuel"
+      }
+    ],
+    "answer": "C",
+    "reference": "Exodus 31:18",
+    "explanation": "The tablets were given to Moses on Mount Sinai."
+  },
+  {
+    "prompt": "Which judge had strength associated with his uncut hair?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Gideon"
+      },
+      {
+        "id": "B",
+        "label": "Samson"
+      },
+      {
+        "id": "C",
+        "label": "Jephthah"
+      },
+      {
+        "id": "D",
+        "label": "Deborah"
+      }
+    ],
+    "answer": "B",
+    "reference": "Judges 16:17-19",
+    "explanation": "Samson explained that his uncut hair was part of his Nazirite vow."
+  },
+  {
+    "prompt": "In which town was Jesus born?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Nazareth"
+      },
+      {
+        "id": "B",
+        "label": "Capernaum"
+      },
+      {
+        "id": "C",
+        "label": "Bethlehem"
+      },
+      {
+        "id": "D",
+        "label": "Jericho"
+      }
+    ],
+    "answer": "C",
+    "reference": "Luke 2:4-7",
+    "explanation": "Jesus was born in Bethlehem."
+  },
+  {
+    "prompt": "Who came to the tomb early and saw that its stone had been removed?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Mary Magdalene"
+      },
+      {
+        "id": "B",
+        "label": "Martha"
+      },
+      {
+        "id": "C",
+        "label": "Lydia"
+      },
+      {
+        "id": "D",
+        "label": "Priscilla"
+      }
+    ],
+    "answer": "A",
+    "reference": "John 20:1",
+    "explanation": "John records Mary Magdalene coming to the tomb early."
+  },
+  {
+    "prompt": "How many barley loaves were available before the feeding of the five thousand?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Two"
+      },
+      {
+        "id": "B",
+        "label": "Five"
+      },
+      {
+        "id": "C",
+        "label": "Seven"
+      },
+      {
+        "id": "D",
+        "label": "Twelve"
+      }
+    ],
+    "answer": "B",
+    "reference": "John 6:8-13",
+    "explanation": "The boy had five barley loaves and two fish."
+  },
+  {
+    "prompt": "What animal spoke to Balaam on the road?",
+    "options": [
+      {
+        "id": "A",
+        "label": "A camel"
+      },
+      {
+        "id": "B",
+        "label": "A lion"
+      },
+      {
+        "id": "C",
+        "label": "A donkey"
+      },
+      {
+        "id": "D",
+        "label": "A sheep"
+      }
+    ],
+    "answer": "C",
+    "reference": "Numbers 22:21-30",
+    "explanation": "God opened the mouth of Balaams donkey."
+  },
+  {
+    "prompt": "Who sold his birthright for a meal?",
+    "options": [
+      {
+        "id": "A",
+        "label": "Jacob"
+      },
+      {
+        "id": "B",
+        "label": "Esau"
+      },
+      {
+        "id": "C",
+        "label": "Isaac"
+      },
+      {
+        "id": "D",
+        "label": "Reuben"
+      }
+    ],
+    "answer": "B",
+    "reference": "Genesis 25:29-34",
+    "explanation": "Esau sold his birthright to Jacob for food."
+  }
+]

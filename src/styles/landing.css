@@ -1,0 +1,153 @@
+.app-shell {
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 72% 22%, #189fe8 0, #0879db 30%, #0c4f9d 57%, #0b1745 100%);
+}
+.site-header,
+.hero,
+.games-section,
+footer {
+  max-width: 1180px;
+  margin: auto;
+}
+.site-header {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 1000;
+  letter-spacing: -0.05em;
+  text-shadow: 0 3px #063a7c;
+}
+.brand em {
+  color: var(--gold);
+  font-style: normal;
+}
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#6eeaff, #18a4e5);
+  border: 3px solid #092e6d;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 3px #baf7ff,
+    0 4px #051d4a;
+}
+.badge {
+  display: inline-block;
+  color: #ffdf63;
+  background: #0b326a;
+  border: 2px solid #072153;
+  box-shadow: inset 0 2px #3578be;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.hero {
+  min-height: 530px;
+  padding: 75px 24px 105px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+.eyebrow {
+  color: #ffe45f;
+  font-size: 12px;
+  font-weight: 1000;
+  letter-spacing: 0.15em;
+  text-shadow: 0 2px #835209;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1 {
+  margin: 16px 0 18px;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  font-weight: 1000;
+  text-shadow: 0 5px #073c82;
+}
+h1 span {
+  color: var(--gold);
+  text-shadow: 0 5px #8d5207;
+}
+.hero p {
+  max-width: 520px;
+  color: #e6f5ff;
+  font-size: 19px;
+  line-height: 1.5;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.brand {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+.profile-pill {
+  border: 2px solid #07285d;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: #0d397a;
+  color: #ffe45f;
+  font-weight: 900;
+  box-shadow:
+    inset 0 2px #368acb,
+    0 4px #071d45;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.settings-button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #07285d;
+  border-radius: 14px;
+  background: #0d397a;
+  color: #ffe45f;
+  font-size: 25px;
+  box-shadow:
+    inset 0 2px #368acb,
+    0 4px #071d45;
+}
+.settings-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.app-shell {
+  padding-bottom: 30px;
+}

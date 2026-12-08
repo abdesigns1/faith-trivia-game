@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Faith Trivia
 
-## Getting Started
+A Next.js game app for church game nights. Phase 1 includes a playable ten-question solo Bible Trivia game, account screens, a Quick Play guest entry, timed rounds, server-checked answers, and results. Multiplayer rooms and General Knowledge are still planned. See the [project documentation](PROJECT.md).
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local` and add the Supabase project URL and **publishable key**. Never put a secret or service-role key in a `NEXT_PUBLIC_` variable.
+3. In Supabase Dashboard → Authentication → Providers → Anonymous Sign-Ins, enable **Anonymous Sign-Ins** for Quick Play and **Manual Linking** for turning a guest into an account. Email sign-in also needs the Email provider enabled. Add `http://localhost:3000/auth/callback` to Auth redirect URLs if email confirmation is enabled.
+4. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The connected project already has the schema and 30 published Bible Trivia questions. Local SQL migrations are in `supabase/migrations`. The game never sends an answer key until its question is closed; the database owns deadlines, scores, and results. Returning to the app can restore the current session. Guests can save their progress from the result or profile screen by adding an email, confirming it, and setting a password on the same player identity. Registered players can review their recent results.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+On a phone, use **Add to Home Screen** to open the app in standalone mode with its own icon, safe-area spacing, and bottom navigation. The game still needs an internet connection to reach Supabase.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm run format:check`, `npm run lint`, and `npm run build`. Use `npm run format` to apply Prettier to code. The UI is organized under `src/components` and `src/features`; global styles are split by concern in `src/styles`. Test guest and account flows on localhost before deploying to Vercel.

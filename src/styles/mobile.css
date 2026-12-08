@@ -1,0 +1,188 @@
+@media (max-width: 760px) {
+  html,
+  body {
+    min-height: 100%;
+    overscroll-behavior-y: none;
+  }
+  .app-shell {
+    min-height: 100dvh;
+    padding-bottom: calc(85px + env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 60% 10%, #0d8adf, #0a4e9e 58%, #0a2156 100%);
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #0c62aeed;
+    backdrop-filter: blur(12px);
+    padding: calc(10px + env(safe-area-inset-top)) 18px 12px;
+    border-bottom: 3px solid #052d6e;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+  .profile-pill {
+    max-width: 115px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+  }
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 44px 20px 24px;
+  }
+  .hero h1 {
+    font-size: clamp(49px, 12vw, 75px);
+    line-height: 1.02;
+    margin: 16px 0;
+  }
+  .hero p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .hero-art {
+    height: 185px;
+    width: 250px;
+    margin: 24px auto 0;
+    transform: scale(0.62);
+    transform-origin: center top;
+  }
+  .hero .arcade-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .games-section {
+    padding: 20px 20px 35px;
+  }
+  .games-section h2 {
+    font-size: 32px;
+  }
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin-top: 18px;
+  }
+  .game-card {
+    min-height: 0;
+    padding: 21px;
+    border-radius: 22px;
+  }
+  .game-icon {
+    width: 63px;
+    height: 63px;
+    margin-bottom: 13px;
+    font-size: 38px;
+  }
+  .game-card h3 {
+    font-size: 25px;
+  }
+  .game-card .arcade-button {
+    margin-top: 8px;
+  }
+  .inner-page {
+    min-height: calc(100dvh - 170px);
+    padding: 28px 20px 25px;
+  }
+  .inner-page h1 {
+    font-size: 44px;
+  }
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 22px;
+  }
+  .play-mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .play-mode-card {
+    padding: 18px;
+  }
+  .play-mode-card .arcade-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .settings-button {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .modal-backdrop {
+    padding: 14px;
+  }
+  .room-scoreboard {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  .question-panel {
+    padding: 22px;
+    margin-top: 20px;
+  }
+  .question-panel h2 {
+    font-size: 27px;
+  }
+  .play-page {
+    padding: 22px 15px 25px;
+  }
+  .round-meta {
+    margin-top: 24px;
+  }
+  .option {
+    min-height: 62px;
+  }
+  .result-card {
+    padding: 30px 20px;
+  }
+  .bottom-nav {
+    position: fixed;
+    z-index: 12;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: calc(69px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #092a62f5;
+    backdrop-filter: blur(12px);
+    border-top: 3px solid #2676bb;
+    box-shadow: 0 -5px 20px #04183980;
+  }
+  .bottom-nav button {
+    border: 0;
+    background: transparent;
+    color: #a9d7f9;
+    font-size: 11px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0;
+  }
+  .bottom-nav button span {
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  .bottom-nav button.active {
+    color: #ffe368;
+  }
+  .toast {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  footer {
+    display: none;
+  }
+}
+@media (display-mode: standalone) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+}
