@@ -15,6 +15,7 @@ export type LocalSnapshot = Omit<SoloSnapshot, "status"> & {
   status: SoloSnapshot["status"] | "lobby";
   mode: "bible-trivia" | "who-am-i";
   difficulty: "easy" | "medium" | "hard";
+  time_limit_seconds?: number;
   room_code?: string;
   host: boolean;
   players: RoomPlayer[];

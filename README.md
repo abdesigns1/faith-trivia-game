@@ -1,6 +1,6 @@
 # Faith Trivia
 
-A Next.js game app for church game nights. Phase 1 includes a playable ten-question solo Bible Trivia game, account screens, a Quick Play guest entry, timed rounds, server-checked answers, and results. Multiplayer rooms and General Knowledge are still planned. See the [project documentation](PROJECT.md).
+A Next.js game app for church game nights. It includes a playable solo Bible Trivia game, guest and account entry, timed rounds, results, and Supabase group rooms for Bible Trivia and Who Am I?. Group hosts can set Easy, Medium, or Hard difficulty, 5 or 10 questions, and 15, 20, or 30 seconds per question in the lobby. General Knowledge games are planned. See the [project documentation](PROJECT.md).
 
 ## Local setup
 

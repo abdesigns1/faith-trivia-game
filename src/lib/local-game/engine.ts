@@ -23,6 +23,7 @@ type Match = {
   id: string;
   mode: Mode;
   difficulty: Difficulty;
+  timeLimitSeconds: 15 | 20 | 30;
   order: Question[];
   index: number;
   deadline: number;
@@ -41,10 +42,10 @@ const globalState = globalThis as typeof globalThis & {
 const matches = (globalState.faithTriviaLocalMatches ??= new Map<string, Match>());
 const codes = (globalState.faithTriviaRoomCodes ??= new Map<string, string>());
 
-function selectedQuestions(mode: Mode, difficulty: Difficulty): Question[] {
-  if (mode === "who-am-i") return [...whoQuestions].sort(() => Math.random() - 0.5);
+function selectedQuestions(mode: Mode, difficulty: Difficulty, count = 10): Question[] {
+  if (mode === "who-am-i") return [...whoQuestions].sort(() => Math.random() - 0.5).slice(0, count);
   const pool = difficulty === "easy" ? questions : advancedQuestions[difficulty];
-  return [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+  return [...pool].sort(() => Math.random() - 0.5).slice(0, count);
 }
 
 function update(match: Match) {
@@ -57,7 +58,7 @@ function update(match: Match) {
     if (match.index >= match.order.length) match.phase = "completed";
     else {
       match.phase = "question_open";
-      match.deadline = Date.now() + 20_000;
+      match.deadline = Date.now() + match.timeLimitSeconds * 1000;
       for (const player of match.players) player.answer = undefined;
     }
   }
@@ -69,19 +70,19 @@ function snapshot(match: Match, identity: string) {
   if (!me) throw new Error("You are not in this game.");
   const question = match.order[match.index];
   const exposed = match.phase === "reveal" || match.phase === "completed";
-  const elapsed = 20_000 - Math.max(0, match.deadline - Date.now());
+  const elapsed = match.timeLimitSeconds * 1000 - Math.max(0, match.deadline - Date.now());
   const clueCount =
     match.difficulty === "easy"
-      ? elapsed >= 10_000
+      ? elapsed >= match.timeLimitSeconds * 500
         ? 3
         : 2
       : match.difficulty === "medium"
-        ? elapsed >= 13_000
+        ? elapsed >= match.timeLimitSeconds * 650
           ? 3
-          : elapsed >= 6_000
+          : elapsed >= match.timeLimitSeconds * 300
             ? 2
             : 1
-        : elapsed >= 12_000
+        : elapsed >= match.timeLimitSeconds * 600
           ? 2
           : 1;
   const prompt =
@@ -93,6 +94,7 @@ function snapshot(match: Match, identity: string) {
     status: match.phase,
     mode: match.mode,
     difficulty: match.difficulty,
+    time_limit_seconds: match.timeLimitSeconds,
     room_code: match.code,
     host: match.host === identity,
     players: match.players.map(({ id, name, ready, score, correct, answer }) => ({
@@ -159,6 +161,7 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
       id: randomUUID(),
       mode,
       difficulty,
+      timeLimitSeconds: 20,
       order: selectedQuestions(mode, difficulty),
       index: 0,
       deadline: Date.now() + 20_000,
@@ -192,6 +195,22 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
   if (action === "ready") {
     if (match.phase !== "lobby") throw new Error("This match has already started.");
     me.ready = !me.ready;
+  } else if (action === "configure_room") {
+    if (match.host !== identity) throw new Error("Only the host can change game settings.");
+    if (match.phase !== "lobby") throw new Error("This match has already started.");
+    const difficulty = validDifficulty(input.difficulty);
+    if (input.question_count !== 5 && input.question_count !== 10)
+      throw new Error("Choose 5 or 10 questions.");
+    if (
+      input.time_limit_seconds !== 15 &&
+      input.time_limit_seconds !== 20 &&
+      input.time_limit_seconds !== 30
+    )
+      throw new Error("Choose a 15, 20, or 30 second timer.");
+    match.difficulty = difficulty;
+    match.timeLimitSeconds = input.time_limit_seconds;
+    match.order = selectedQuestions(match.mode, difficulty, input.question_count);
+    for (const player of match.players) player.ready = false;
   } else if (action === "leave_room") {
     if (match.phase !== "lobby") throw new Error("A running room stays available until results.");
     match.players = match.players.filter((player) => player.id !== identity);
@@ -207,7 +226,7 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
     if (match.players.length < 2 || !match.players.every((player) => player.ready))
       throw new Error("At least two players must join and everyone must be ready.");
     match.phase = "question_open";
-    match.deadline = Date.now() + 20_000;
+    match.deadline = Date.now() + match.timeLimitSeconds * 1000;
   } else if (action === "answer") {
     const option = input.option;
     if (match.phase !== "question_open" || Date.now() >= match.deadline)

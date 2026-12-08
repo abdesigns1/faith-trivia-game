@@ -5,6 +5,7 @@ import type { LocalSnapshot } from "./use-local-game";
 import { SoloGameView } from "@/features/solo/solo-game-view";
 import type { SoloSnapshot } from "@/features/solo/types";
 import { ResultCelebration } from "@/features/solo/result-celebration";
+import { RoomSettings } from "./room-settings";
 
 export function RoomView({
   snapshot,
@@ -76,6 +77,19 @@ export function RoomView({
             </span>
             <span className="room-count-badge">{snapshot.players.length}/10 players</span>
           </div>
+          {snapshot.host ? (
+            <RoomSettings
+              key={`${snapshot.session_id}:${snapshot.difficulty}:${snapshot.question_count}:${snapshot.time_limit_seconds ?? 20}`}
+              snapshot={snapshot}
+              busy={busy}
+              onSave={(settings) => onAction("configure_room", settings)}
+            />
+          ) : (
+            <p className="room-settings-summary">
+              {snapshot.difficulty} · {snapshot.question_count} questions ·{" "}
+              {snapshot.time_limit_seconds ?? 20} seconds each
+            </p>
+          )}
           <div className="room-invite-card">
             <span className="eyebrow">ROOM CODE</span>
             <strong className="room-code">{snapshot.room_code}</strong>

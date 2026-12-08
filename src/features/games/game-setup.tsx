@@ -57,7 +57,7 @@ export function GameSetup({
       <p className="lead">
         {mode === "who-am-i"
           ? "Discover people from the Bible as new clues appear."
-          : "Answer ten Scripture questions and build your score."}
+          : "Answer Scripture questions and build your score."}
       </p>
       <div className="panel setup-panel">
         <label htmlFor="difficulty">Choose your level</label>
