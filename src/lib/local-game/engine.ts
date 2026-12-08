@@ -44,8 +44,17 @@ const codes = (globalState.faithTriviaRoomCodes ??= new Map<string, string>());
 
 function selectedQuestions(mode: Mode, difficulty: Difficulty, count = 10): Question[] {
   if (mode === "who-am-i") return [...whoQuestions].sort(() => Math.random() - 0.5).slice(0, count);
-  const pool = difficulty === "easy" ? questions : advancedQuestions[difficulty];
-  return [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+  const preferred = difficulty === "easy" ? questions : advancedQuestions[difficulty];
+  const remaining =
+    difficulty === "easy"
+      ? [...advancedQuestions.medium, ...advancedQuestions.hard]
+      : difficulty === "medium"
+        ? [...advancedQuestions.hard, ...questions]
+        : [...advancedQuestions.medium, ...questions];
+  return [
+    ...[...preferred].sort(() => Math.random() - 0.5),
+    ...remaining.sort(() => Math.random() - 0.5),
+  ].slice(0, count);
 }
 
 function update(match: Match) {
@@ -149,9 +158,10 @@ function validName(value: unknown) {
   return name;
 }
 
-function validQuestionCount(value: unknown) {
-  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > 10)
-    throw new Error("Enter 1 to 10 questions.");
+function validQuestionCount(value: unknown, mode: Mode) {
+  const max = mode === "bible-trivia" ? 50 : 10;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > max)
+    throw new Error(`Enter 1 to ${max} questions.`);
   return value;
 }
 
@@ -168,7 +178,7 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
     const mode = validMode(input.mode);
     const difficulty = validDifficulty(input.difficulty);
     const room = action === "create_room";
-    const questionCount = room ? 10 : validQuestionCount(input.question_count ?? 10);
+    const questionCount = room ? 10 : validQuestionCount(input.question_count ?? 10, mode);
     const timeLimit = room ? 20 : validTimeLimit(input.time_limit_seconds ?? 20);
     const code = room ? randomBytes(6).toString("hex").toUpperCase() : undefined;
     const match: Match = {
@@ -213,7 +223,7 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
     if (match.host !== identity) throw new Error("Only the host can change game settings.");
     if (match.phase !== "lobby") throw new Error("This match has already started.");
     const difficulty = validDifficulty(input.difficulty);
-    const questionCount = validQuestionCount(input.question_count);
+    const questionCount = validQuestionCount(input.question_count, match.mode);
     const timeLimit = validTimeLimit(input.time_limit_seconds);
     match.difficulty = difficulty;
     match.timeLimitSeconds = timeLimit;

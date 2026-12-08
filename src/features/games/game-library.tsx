@@ -14,7 +14,7 @@ export function GameLibrary({ onSelect }: { onSelect: (mode: PlayableMode) => vo
           title="Bible Trivia"
           category="Biblical Games"
           icon="✦"
-          description="Ten Scripture questions in a timed run."
+          description="Choose up to 50 Scripture questions in a timed run."
           playable
           actionLabel="Play game →"
           onPlay={() => onSelect("bible-trivia")}

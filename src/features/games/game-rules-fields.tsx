@@ -5,6 +5,7 @@ type Props = {
   difficulty: Difficulty;
   questionCount: string;
   timeLimit: string;
+  maxQuestions: number;
   onDifficulty: (value: Difficulty) => void;
   onQuestionCount: (value: string) => void;
   onTimeLimit: (value: string) => void;
@@ -15,6 +16,7 @@ export function GameRulesFields({
   difficulty,
   questionCount,
   timeLimit,
+  maxQuestions,
   onDifficulty,
   onQuestionCount,
   onTimeLimit,
@@ -34,13 +36,13 @@ export function GameRulesFields({
         </select>
       </div>
       <div>
-        <label htmlFor={`${idPrefix}-question-count`}>Questions (1–10)</label>
+        <label htmlFor={`${idPrefix}-question-count`}>Questions (1–{maxQuestions})</label>
         <input
           id={`${idPrefix}-question-count`}
           type="number"
           inputMode="numeric"
           min={1}
-          max={10}
+          max={maxQuestions}
           step={1}
           value={questionCount}
           onChange={(event) => onQuestionCount(event.target.value)}

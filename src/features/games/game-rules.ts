@@ -12,17 +12,22 @@ export const DEFAULT_GAME_RULES: GameRules = {
   time_limit_seconds: 20,
 };
 
+export function maxQuestionsForMode(mode: "bible-trivia" | "who-am-i") {
+  return mode === "bible-trivia" ? 50 : 10;
+}
+
 export function parseGameRules(
   difficulty: Difficulty,
   questionCount: string,
   timeLimit: string,
+  maxQuestions: number,
 ): GameRules | null {
   const count = Number(questionCount);
   const seconds = Number(timeLimit);
   if (
     !Number.isInteger(count) ||
     count < 1 ||
-    count > 10 ||
+    count > maxQuestions ||
     !Number.isInteger(seconds) ||
     seconds < 5 ||
     seconds > 120

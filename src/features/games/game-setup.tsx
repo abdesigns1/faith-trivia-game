@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Difficulty, PlayableMode } from "./game-library";
 import { GameRulesFields } from "./game-rules-fields";
-import { parseGameRules, type GameRules } from "./game-rules";
+import { maxQuestionsForMode, parseGameRules, type GameRules } from "./game-rules";
 import { JourneyView, type Journey } from "./journey";
 
 type Props = {
@@ -36,7 +36,8 @@ export function GameSetup({
   const [code, setCode] = useState(inviteCode);
   const [roomError, setRoomError] = useState("");
   const title = mode === "who-am-i" ? "Who Am I?" : "Bible Trivia";
-  const soloRules = parseGameRules(difficulty, questionCount, timeLimit);
+  const maxQuestions = maxQuestionsForMode(mode);
+  const soloRules = parseGameRules(difficulty, questionCount, timeLimit, maxQuestions);
   const submitRoom = (action: "create" | "join") => {
     if (name.trim().length < 2) {
       setRoomError("Enter a player name with at least two characters.");
@@ -78,12 +79,18 @@ export function GameSetup({
               difficulty={difficulty}
               questionCount={questionCount}
               timeLimit={timeLimit}
+              maxQuestions={maxQuestions}
               onDifficulty={setDifficulty}
               onQuestionCount={setQuestionCount}
               onTimeLimit={setTimeLimit}
             />
+            {mode === "bible-trivia" && (
+              <p className="room-field-hint">
+                Longer games start with your chosen level, then include questions from other levels.
+              </p>
+            )}
             {!soloRules && (
-              <p className="room-form-error">Enter 1–10 questions and 5–120 seconds.</p>
+              <p className="room-form-error">Enter 1–{maxQuestions} questions and 5–120 seconds.</p>
             )}
             <button
               className="arcade-button full"
