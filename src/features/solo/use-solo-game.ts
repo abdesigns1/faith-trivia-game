@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/browser";
 import type { SoloSnapshot } from "./types";
+import type { GameRules } from "@/features/games/game-rules";
 
 const SESSION_KEY = "faith-trivia-solo-session";
 
@@ -34,21 +35,47 @@ export function useSoloGame(onOpen: () => void, onError: (error: unknown) => voi
     }
   }, [load]);
 
-  const start = useCallback(async () => {
+  const start = useCallback(
+    async (rules: GameRules) => {
+      setBusy(true);
+      try {
+        const { data, error } = await supabase.rpc("start_solo_game_configured", {
+          p_game_slug: "bible-trivia",
+          p_difficulty: rules.difficulty,
+          p_question_count: rules.question_count,
+          p_round_seconds: rules.time_limit_seconds,
+        });
+        if (error) throw error;
+        localStorage.setItem(SESSION_KEY, data);
+        await load(data);
+      } catch (error) {
+        onError(error);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [load, onError],
+  );
+
+  const cancel = useCallback(async () => {
+    if (!snapshot || busy) return false;
+    const sessionId = snapshot.session_id;
     setBusy(true);
     try {
-      const { data, error } = await supabase.rpc("start_solo_game", {
-        p_game_slug: "bible-trivia",
+      const { error } = await supabase.rpc("cancel_solo_game", {
+        p_session_id: sessionId,
       });
       if (error) throw error;
-      localStorage.setItem(SESSION_KEY, data);
-      await load(data);
+      if (localStorage.getItem(SESSION_KEY) === sessionId) localStorage.removeItem(SESSION_KEY);
+      setSnapshot((current) => (current?.session_id === sessionId ? null : current));
+      return true;
     } catch (error) {
       onError(error);
+      return false;
     } finally {
       setBusy(false);
     }
-  }, [load, onError]);
+  }, [snapshot, busy, onError]);
 
   const submit = useCallback(
     async (optionId: string) => {
@@ -107,5 +134,5 @@ export function useSoloGame(onOpen: () => void, onError: (error: unknown) => voi
     return () => window.clearTimeout(timer);
   }, [seconds, snapshot, load, onError]);
 
-  return { snapshot, busy, seconds, restore, start, submit, advance, clear };
+  return { snapshot, busy, seconds, restore, start, submit, advance, cancel, clear };
 }

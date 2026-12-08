@@ -479,6 +479,16 @@ export type Database = {
     };
     Functions: {
       start_solo_game: { Args: { p_game_slug?: string }; Returns: string };
+      start_solo_game_configured: {
+        Args: {
+          p_game_slug: string;
+          p_difficulty: string;
+          p_question_count: number;
+          p_round_seconds: number;
+        };
+        Returns: string;
+      };
+      cancel_solo_game: { Args: { p_session_id: string }; Returns: boolean };
       get_solo_snapshot: { Args: { p_session_id: string }; Returns: Json };
       submit_solo_answer: { Args: { p_session_id: string; p_option_id: string }; Returns: Json };
       advance_solo_round: { Args: { p_session_id: string }; Returns: Json };

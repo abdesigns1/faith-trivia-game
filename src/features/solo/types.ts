@@ -5,6 +5,8 @@ export type SoloSnapshot = {
   session_id: string;
   round_index?: number;
   question_count: number;
+  difficulty?: "easy" | "medium" | "hard";
+  time_limit_seconds?: number;
   prompt?: string;
   options?: Option[];
   source_reference?: string;

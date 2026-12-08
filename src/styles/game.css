@@ -407,6 +407,39 @@
   color: #ffe46b;
   font-weight: 800;
 }
+.play-mode-card .room-settings-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.play-mode-card .room-settings-grid + .arcade-button {
+  margin-top: 20px;
+}
+.play-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.leave-game-button {
+  font-size: 15px;
+}
+.leave-game-confirm {
+  margin: 14px 0;
+  padding: 20px;
+  border: 2px solid #70ddf4;
+  border-radius: 18px;
+  background: #082f70;
+}
+.leave-game-confirm p {
+  margin: 8px 0 16px;
+}
+.leave-game-confirm > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
 .room-lobby-panel {
   display: grid;
   gap: 20px;

@@ -26,6 +26,7 @@ import { Toast } from "@/components/app/toast";
 import { errorMessage } from "@/lib/error-message";
 import { GameSettings } from "@/features/settings/game-settings";
 import { useGameSound } from "@/features/settings/use-game-sound";
+import { DEFAULT_GAME_RULES, type GameRules } from "@/features/games/game-rules";
 
 export function HomeController({ initialInviteCode = "" }: { initialInviteCode?: string }) {
   const [view, setView] = useState<View>(initialInviteCode ? "invite" : "home");
@@ -39,7 +40,7 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
   const [selectedMode, setSelectedMode] = useState<PlayableMode>("bible-trivia");
   const [pendingSolo, setPendingSolo] = useState<{
     mode: PlayableMode;
-    difficulty: Difficulty;
+    rules: GameRules;
   } | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [milestoneUnlocks, setMilestoneUnlocks] = useState<string[]>([]);
@@ -170,29 +171,29 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
   };
   const play = () => openGame("bible-trivia");
 
-  const startLocalSolo = (mode: PlayableMode, difficulty: Difficulty, name: string) => {
+  const startLocalSolo = (mode: PlayableMode, rules: GameRules, name: string) => {
     setPlaySource("local");
     game.clear();
-    void local.run("solo", { mode, difficulty, name });
+    void local.run("solo", { mode, name, ...rules });
   };
 
-  const chooseSolo = (mode: PlayableMode, difficulty: Difficulty) => {
-    if (mode === "bible-trivia" && difficulty === "easy" && (player.user || localName)) {
+  const chooseSolo = (mode: PlayableMode, rules: GameRules) => {
+    if (mode === "bible-trivia" && (player.user || localName)) {
       void withAuthBusy(async () => {
         if (!player.user) await player.quickPlay(localName);
         local.clear();
         setPlaySource("remote");
-        await game.start();
+        await game.start(rules);
       });
     } else if (player.user || localName) {
       if (process.env.NODE_ENV !== "development") {
         setMessage("This solo mode is not available online yet. Try Bible Trivia on Easy.");
         return;
       }
-      startLocalSolo(mode, difficulty, player.nickname || localName || "Player");
+      startLocalSolo(mode, rules, player.nickname || localName || "Player");
     } else {
       setPlayAfterAuth(true);
-      setPendingSolo({ mode, difficulty });
+      setPendingSolo({ mode, rules });
       setView("account");
     }
   };
@@ -258,16 +259,13 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
       setLocalName(nickname);
       localStorage.setItem("faith-trivia-local-name", nickname);
       setPlayAfterAuth(false);
-      if (
-        (pendingSolo?.mode ?? "bible-trivia") === "bible-trivia" &&
-        (pendingSolo?.difficulty ?? "easy") === "easy"
-      ) {
+      if ((pendingSolo?.mode ?? "bible-trivia") === "bible-trivia") {
         await player.quickPlay(nickname);
         local.clear();
         setPlaySource("remote");
-        await game.start();
+        await game.start(pendingSolo?.rules ?? DEFAULT_GAME_RULES);
       } else if (process.env.NODE_ENV === "development") {
-        startLocalSolo(pendingSolo!.mode, pendingSolo!.difficulty, nickname);
+        startLocalSolo(pendingSolo!.mode, pendingSolo!.rules, nickname);
       } else {
         setMessage("This solo mode is not available online yet. Try Bible Trivia on Easy.");
       }
@@ -286,11 +284,11 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
         await player.signIn(email, password);
       }
       if (playAfterAuth && pendingSolo) {
-        if (pendingSolo.mode === "bible-trivia" && pendingSolo.difficulty === "easy") {
+        if (pendingSolo.mode === "bible-trivia") {
           setPlaySource("remote");
-          await game.start();
+          await game.start(pendingSolo.rules);
         } else if (process.env.NODE_ENV === "development")
-          startLocalSolo(pendingSolo.mode, pendingSolo.difficulty, name || localName || "Player");
+          startLocalSolo(pendingSolo.mode, pendingSolo.rules, name || localName || "Player");
         else setMessage("This solo mode is not available online yet. Try Bible Trivia on Easy.");
       } else setView("home");
       setPlayAfterAuth(false);
@@ -433,10 +431,18 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
               onReplay={() =>
                 startLocalSolo(
                   local.snapshot!.mode,
-                  local.snapshot!.difficulty,
+                  {
+                    difficulty: local.snapshot!.difficulty,
+                    question_count: local.snapshot!.question_count,
+                    time_limit_seconds: local.snapshot!.time_limit_seconds ?? 20,
+                  },
                   player.nickname || localName,
                 )
               }
+              onLeave={() => {
+                local.clear();
+                setView("games");
+              }}
               onGames={() => {
                 local.clear();
                 setView("games");
@@ -453,7 +459,18 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
           guest={!!player.user?.is_anonymous}
           onSubmit={(option) => (sound.arm(), void game.submit(option))}
           onAdvance={() => void game.advance()}
-          onReplay={() => void game.start()}
+          onReplay={() =>
+            void game.start({
+              difficulty: game.snapshot?.difficulty ?? "easy",
+              question_count: game.snapshot?.question_count ?? 10,
+              time_limit_seconds: game.snapshot?.time_limit_seconds ?? 20,
+            })
+          }
+          onLeave={() => {
+            void game.cancel();
+            game.clear();
+            setView("games");
+          }}
           onGames={() => setView("games")}
           onSaveProgress={() => setView("account")}
         />

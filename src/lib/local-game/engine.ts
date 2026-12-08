@@ -23,7 +23,7 @@ type Match = {
   id: string;
   mode: Mode;
   difficulty: Difficulty;
-  timeLimitSeconds: 15 | 20 | 30;
+  timeLimitSeconds: number;
   order: Question[];
   index: number;
   deadline: number;
@@ -149,6 +149,18 @@ function validName(value: unknown) {
   return name;
 }
 
+function validQuestionCount(value: unknown) {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > 10)
+    throw new Error("Enter 1 to 10 questions.");
+  return value;
+}
+
+function validTimeLimit(value: unknown) {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 5 || value > 120)
+    throw new Error("Enter 5 to 120 seconds per question.");
+  return value;
+}
+
 export function runLocalCommand(identity: string, input: Record<string, unknown>) {
   const action = input.action;
   if (action === "solo" || action === "create_room") {
@@ -156,15 +168,17 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
     const mode = validMode(input.mode);
     const difficulty = validDifficulty(input.difficulty);
     const room = action === "create_room";
+    const questionCount = room ? 10 : validQuestionCount(input.question_count ?? 10);
+    const timeLimit = room ? 20 : validTimeLimit(input.time_limit_seconds ?? 20);
     const code = room ? randomBytes(6).toString("hex").toUpperCase() : undefined;
     const match: Match = {
       id: randomUUID(),
       mode,
       difficulty,
-      timeLimitSeconds: 20,
-      order: selectedQuestions(mode, difficulty),
+      timeLimitSeconds: timeLimit,
+      order: selectedQuestions(mode, difficulty, questionCount),
       index: 0,
-      deadline: Date.now() + 20_000,
+      deadline: Date.now() + timeLimit * 1000,
       phase: room ? "lobby" : "question_open",
       revealAt: 0,
       players: [{ id: identity, name, ready: !room, score: 0, correct: 0 }],
@@ -199,17 +213,11 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
     if (match.host !== identity) throw new Error("Only the host can change game settings.");
     if (match.phase !== "lobby") throw new Error("This match has already started.");
     const difficulty = validDifficulty(input.difficulty);
-    if (input.question_count !== 5 && input.question_count !== 10)
-      throw new Error("Choose 5 or 10 questions.");
-    if (
-      input.time_limit_seconds !== 15 &&
-      input.time_limit_seconds !== 20 &&
-      input.time_limit_seconds !== 30
-    )
-      throw new Error("Choose a 15, 20, or 30 second timer.");
+    const questionCount = validQuestionCount(input.question_count);
+    const timeLimit = validTimeLimit(input.time_limit_seconds);
     match.difficulty = difficulty;
-    match.timeLimitSeconds = input.time_limit_seconds;
-    match.order = selectedQuestions(match.mode, difficulty, input.question_count);
+    match.timeLimitSeconds = timeLimit;
+    match.order = selectedQuestions(match.mode, difficulty, questionCount);
     for (const player of match.players) player.ready = false;
   } else if (action === "leave_room") {
     if (match.phase !== "lobby") throw new Error("A running room stays available until results.");

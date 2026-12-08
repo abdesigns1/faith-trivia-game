@@ -1,13 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { GameRulesFields } from "@/features/games/game-rules-fields";
+import { parseGameRules, type GameRules } from "@/features/games/game-rules";
 import type { LocalSnapshot } from "./use-local-game";
-
-type Settings = {
-  difficulty: LocalSnapshot["difficulty"];
-  question_count: 5 | 10;
-  time_limit_seconds: 15 | 20 | 30;
-};
 
 export function RoomSettings({
   snapshot,
@@ -16,21 +12,17 @@ export function RoomSettings({
 }: {
   snapshot: LocalSnapshot;
   busy: boolean;
-  onSave: (settings: Settings) => void;
+  onSave: (settings: GameRules) => void;
 }) {
   const [difficulty, setDifficulty] = useState(snapshot.difficulty);
-  const [questionCount, setQuestionCount] = useState<5 | 10>(
-    snapshot.question_count === 5 ? 5 : 10,
-  );
-  const [timeLimit, setTimeLimit] = useState<15 | 20 | 30>(
-    snapshot.time_limit_seconds === 15 || snapshot.time_limit_seconds === 30
-      ? snapshot.time_limit_seconds
-      : 20,
-  );
+  const [questionCount, setQuestionCount] = useState(String(snapshot.question_count));
+  const [timeLimit, setTimeLimit] = useState(String(snapshot.time_limit_seconds ?? 20));
+  const rules = parseGameRules(difficulty, questionCount, timeLimit);
   const changed =
-    difficulty !== snapshot.difficulty ||
-    questionCount !== snapshot.question_count ||
-    timeLimit !== (snapshot.time_limit_seconds ?? 20);
+    rules &&
+    (rules.difficulty !== snapshot.difficulty ||
+      rules.question_count !== snapshot.question_count ||
+      rules.time_limit_seconds !== (snapshot.time_limit_seconds ?? 20));
 
   return (
     <div className="room-settings-card">
@@ -38,53 +30,20 @@ export function RoomSettings({
         <h2>Game settings</h2>
         <span>Host controls</span>
       </div>
-      <div className="room-settings-grid">
-        <div>
-          <label htmlFor="room-difficulty">Difficulty</label>
-          <select
-            id="room-difficulty"
-            value={difficulty}
-            onChange={(event) => setDifficulty(event.target.value as Settings["difficulty"])}
-          >
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </div>
-        <div>
-          <label htmlFor="room-question-count">Questions</label>
-          <select
-            id="room-question-count"
-            value={questionCount}
-            onChange={(event) => setQuestionCount(Number(event.target.value) as 5 | 10)}
-          >
-            <option value={5}>5 questions</option>
-            <option value={10}>10 questions</option>
-          </select>
-        </div>
-        <div>
-          <label htmlFor="room-time-limit">Time per question</label>
-          <select
-            id="room-time-limit"
-            value={timeLimit}
-            onChange={(event) => setTimeLimit(Number(event.target.value) as 15 | 20 | 30)}
-          >
-            <option value={15}>15 seconds</option>
-            <option value={20}>20 seconds</option>
-            <option value={30}>30 seconds</option>
-          </select>
-        </div>
-      </div>
+      <GameRulesFields
+        idPrefix="room"
+        difficulty={difficulty}
+        questionCount={questionCount}
+        timeLimit={timeLimit}
+        onDifficulty={setDifficulty}
+        onQuestionCount={setQuestionCount}
+        onTimeLimit={setTimeLimit}
+      />
+      {!rules && <p className="room-form-error">Enter 1–10 questions and 5–120 seconds.</p>}
       <button
         className="arcade-button"
         disabled={busy || !changed}
-        onClick={() =>
-          onSave({
-            difficulty,
-            question_count: questionCount,
-            time_limit_seconds: timeLimit,
-          })
-        }
+        onClick={() => rules && onSave(rules)}
       >
         Save game settings
       </button>

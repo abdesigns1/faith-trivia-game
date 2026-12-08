@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { SoloSnapshot } from "./types";
 import { ResultCelebration } from "./result-celebration";
 
@@ -11,6 +14,7 @@ type Props = {
   onReplay: () => void;
   onGames: () => void;
   onSaveProgress: () => void;
+  onLeave?: () => void;
   room?: boolean;
 };
 
@@ -24,8 +28,10 @@ export function SoloGameView({
   onReplay,
   onGames,
   onSaveProgress,
+  onLeave,
   room = false,
 }: Props) {
+  const [confirmLeave, setConfirmLeave] = useState(false);
   return (
     <section className="inner-page play-page" aria-live="polite">
       {snapshot.status === "completed" ? (
@@ -60,8 +66,32 @@ export function SoloGameView({
         <>
           <div className="play-top">
             <span className="eyebrow">{room ? "GROUP GAME" : "BIBLE GAME · SOLO"}</span>
-            <span className="score-chip">★ {snapshot.score}</span>
+            <div className="play-top-actions">
+              <span className="score-chip">★ {snapshot.score}</span>
+              {!room && onLeave && (
+                <button
+                  className="text-button leave-game-button"
+                  onClick={() => setConfirmLeave(true)}
+                >
+                  Leave game
+                </button>
+              )}
+            </div>
           </div>
+          {confirmLeave && (
+            <div className="leave-game-confirm" role="dialog" aria-label="Leave solo game">
+              <strong>Leave this game?</strong>
+              <p>This unfinished round won’t count toward your journey.</p>
+              <div>
+                <button className="arcade-button" disabled={busy} onClick={onLeave}>
+                  Yes, leave game
+                </button>
+                <button className="text-button" onClick={() => setConfirmLeave(false)}>
+                  Keep playing
+                </button>
+              </div>
+            </div>
+          )}
           <div className="round-meta">
             <span>
               Question {snapshot.round_index} / {snapshot.question_count}
