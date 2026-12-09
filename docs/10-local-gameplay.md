@@ -4,6 +4,7 @@
 
 - Quick Play starts a 10-question Bible Trivia Easy run with an anonymous Supabase identity and durable server-side scoring. The guest name stays in browser storage.
 - The library offers Bible Trivia, Who Am I?, Complete the Scripture, Spin the Wheel, Guess the Bible Story, and Church Feud in solo or group play. General Knowledge remains visibly Coming soon.
+- Spin the Wheel pauses before each question. The solo player or room host spins a shared eight-book wheel; its Bible book selects one unused question, and the answer timer starts after the wheel stops.
 - Bible Trivia has separate easy, medium, and hard banks. Who Am I? reveals original clues over time: easy starts with two, medium with one and later hints, hard with one and a late second hint.
 - A host can create a room code and link; 2–10 players can join, ready up, and play synchronized rounds. New rooms use atomic Supabase functions and database state, so all deployed app instances see the same room. The server accepts one answer per player before the deadline and shows the same question and final ranking to everyone.
 - The room lobby shows a copyable invite URL and code. New invites use `/join/ROOMCODE`, which opens a dedicated name-and-join screen immediately. On localhost the invite uses this computer's local network address; after deployment it uses the site's public domain.

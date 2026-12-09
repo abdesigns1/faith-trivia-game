@@ -220,6 +220,8 @@ export function RoomView({
         onSaveProgress={onGames}
         mode={snapshot.mode}
         category={snapshot.category}
+        host={snapshot.host}
+        onSpin={() => void onAction("spin")}
         room
       />
     </>

@@ -35,7 +35,7 @@ export const gameCatalog: Record<
   },
   "spin-the-wheel": {
     title: "Spin the Wheel",
-    description: "Let the wheel reveal a surprise Bible category.",
+    description: "Spin for a Bible book, then answer its surprise question.",
     category: "Biblical Games",
     icon: "◉",
     maxQuestions: 10,

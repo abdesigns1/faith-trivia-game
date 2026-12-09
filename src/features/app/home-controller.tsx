@@ -405,6 +405,7 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
             guest={false}
             mode={cloud.snapshot.mode}
             category={cloud.snapshot.category}
+            onSpin={() => void cloud.run("spin", { id: cloud.snapshot!.session_id })}
             autoAdvance
             onSubmit={(option) => (
               sound.arm(),

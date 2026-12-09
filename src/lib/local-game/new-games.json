@@ -88,7 +88,7 @@
       "correct": 0,
       "reference": "Genesis 9:12–17",
       "explanation": "The rainbow was the sign of the covenant.",
-      "category": "Creation"
+      "category": "Genesis"
     },
     {
       "prompt": "Who led the Israelites through the sea after leaving Egypt?",
@@ -104,7 +104,7 @@
       "correct": 0,
       "reference": "Judges 4:4–5",
       "explanation": "Deborah judged Israel and led alongside Barak.",
-      "category": "Leaders"
+      "category": "Judges"
     },
     {
       "prompt": "At Cana, Jesus turned water into what?",
@@ -112,7 +112,7 @@
       "correct": 0,
       "reference": "John 2:1–11",
       "explanation": "The water became wine at the wedding in Cana.",
-      "category": "Miracles"
+      "category": "John"
     },
     {
       "prompt": "In Jesus' story, who helped the injured traveler?",
@@ -120,7 +120,7 @@
       "correct": 0,
       "reference": "Luke 10:30–35",
       "explanation": "The Samaritan stopped and cared for the traveler.",
-      "category": "Parables"
+      "category": "Luke"
     },
     {
       "prompt": "Who climbed a sycamore tree to see Jesus?",
@@ -128,7 +128,7 @@
       "correct": 0,
       "reference": "Luke 19:1–4",
       "explanation": "Zacchaeus climbed the tree so he could see Jesus.",
-      "category": "People"
+      "category": "Luke"
     },
     {
       "prompt": "Where was Jesus born?",
@@ -136,7 +136,7 @@
       "correct": 0,
       "reference": "Luke 2:4–7",
       "explanation": "Jesus was born in Bethlehem.",
-      "category": "Places"
+      "category": "Luke"
     },
     {
       "prompt": "Who spoke to the crowd on the day of Pentecost?",
@@ -144,7 +144,7 @@
       "correct": 0,
       "reference": "Acts 2:14–41",
       "explanation": "Peter addressed the crowd after the Spirit came.",
-      "category": "Early Church"
+      "category": "Acts"
     },
     {
       "prompt": "Who asked God for wisdom to lead the people?",
@@ -152,7 +152,7 @@
       "correct": 0,
       "reference": "1 Kings 3:5–12",
       "explanation": "Solomon asked for an understanding heart.",
-      "category": "Wisdom"
+      "category": "1 Kings"
     },
     {
       "prompt": "Which prophet traveled to Nineveh after being rescued from a great fish?",
@@ -160,7 +160,7 @@
       "correct": 0,
       "reference": "Jonah 3:1–3",
       "explanation": "Jonah went to Nineveh after his rescue.",
-      "category": "Journeys"
+      "category": "Jonah"
     }
   ],
   "guess-the-bible-story": [
