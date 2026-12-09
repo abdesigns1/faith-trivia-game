@@ -1,0 +1,425 @@
+{
+  "complete-the-scripture": [
+    {
+      "prompt": "The LORD is my shepherd; I shall not ___.",
+      "options": ["want", "wander", "fear", "sleep"],
+      "correct": 0,
+      "reference": "Psalm 23:1 (KJV)",
+      "explanation": "The verse ends, “I shall not want.”",
+      "category": "Psalms"
+    },
+    {
+      "prompt": "Be still, and know that I am ___.",
+      "options": ["God", "near", "good", "strong"],
+      "correct": 0,
+      "reference": "Psalm 46:10 (KJV)",
+      "explanation": "The psalm says, “I am God.”",
+      "category": "Psalms"
+    },
+    {
+      "prompt": "Thy word is a lamp unto my ___.",
+      "options": ["feet", "heart", "home", "hands"],
+      "correct": 0,
+      "reference": "Psalm 119:105 (KJV)",
+      "explanation": "The verse calls God's word a lamp unto our feet.",
+      "category": "Psalms"
+    },
+    {
+      "prompt": "Thou shalt love thy neighbour as ___.",
+      "options": ["thyself", "a brother", "a friend", "thy family"],
+      "correct": 0,
+      "reference": "Mark 12:31 (KJV)",
+      "explanation": "Jesus says to love your neighbour as yourself.",
+      "category": "Teachings"
+    },
+    {
+      "prompt": "Seek ye first the kingdom of ___.",
+      "options": ["God", "heaven", "peace", "Israel"],
+      "correct": 0,
+      "reference": "Matthew 6:33 (KJV)",
+      "explanation": "Jesus says to seek first the kingdom of God.",
+      "category": "Teachings"
+    },
+    {
+      "prompt": "Blessed are the ___ in heart.",
+      "options": ["pure", "bold", "wise", "quiet"],
+      "correct": 0,
+      "reference": "Matthew 5:8 (KJV)",
+      "explanation": "The beatitude names the pure in heart.",
+      "category": "Teachings"
+    },
+    {
+      "prompt": "The truth shall make you ___.",
+      "options": ["free", "strong", "ready", "whole"],
+      "correct": 0,
+      "reference": "John 8:32 (KJV)",
+      "explanation": "Jesus says the truth shall make you free.",
+      "category": "Gospels"
+    },
+    {
+      "prompt": "Pray without ___.",
+      "options": ["ceasing", "worry", "fear", "rest"],
+      "correct": 0,
+      "reference": "1 Thessalonians 5:17 (KJV)",
+      "explanation": "Paul instructs believers to pray without ceasing.",
+      "category": "Letters"
+    },
+    {
+      "prompt": "Rejoice in the Lord ___.",
+      "options": ["alway", "today", "together", "greatly"],
+      "correct": 0,
+      "reference": "Philippians 4:4 (KJV)",
+      "explanation": "The KJV wording is “Rejoice in the Lord alway.”",
+      "category": "Letters"
+    },
+    {
+      "prompt": "Fear thou not; for I am with ___.",
+      "options": ["thee", "Israel", "joy", "peace"],
+      "correct": 0,
+      "reference": "Isaiah 41:10 (KJV)",
+      "explanation": "God promises, “I am with thee.”",
+      "category": "Prophets"
+    }
+  ],
+  "spin-the-wheel": [
+    {
+      "prompt": "What did God place in the sky as a sign of his covenant with Noah?",
+      "options": ["A rainbow", "A star", "A cloud", "A pillar of fire"],
+      "correct": 0,
+      "reference": "Genesis 9:12–17",
+      "explanation": "The rainbow was the sign of the covenant.",
+      "category": "Creation"
+    },
+    {
+      "prompt": "Who led the Israelites through the sea after leaving Egypt?",
+      "options": ["Moses", "Joshua", "Aaron", "Caleb"],
+      "correct": 0,
+      "reference": "Exodus 14:15–22",
+      "explanation": "Moses stretched out his hand as the sea divided.",
+      "category": "Exodus"
+    },
+    {
+      "prompt": "Which woman became a judge and leader in Israel?",
+      "options": ["Deborah", "Ruth", "Esther", "Miriam"],
+      "correct": 0,
+      "reference": "Judges 4:4–5",
+      "explanation": "Deborah judged Israel and led alongside Barak.",
+      "category": "Leaders"
+    },
+    {
+      "prompt": "At Cana, Jesus turned water into what?",
+      "options": ["Wine", "Oil", "Milk", "Honey"],
+      "correct": 0,
+      "reference": "John 2:1–11",
+      "explanation": "The water became wine at the wedding in Cana.",
+      "category": "Miracles"
+    },
+    {
+      "prompt": "In Jesus' story, who helped the injured traveler?",
+      "options": ["A Samaritan", "A priest", "A Levite", "A soldier"],
+      "correct": 0,
+      "reference": "Luke 10:30–35",
+      "explanation": "The Samaritan stopped and cared for the traveler.",
+      "category": "Parables"
+    },
+    {
+      "prompt": "Who climbed a sycamore tree to see Jesus?",
+      "options": ["Zacchaeus", "Nicodemus", "Matthew", "Bartimaeus"],
+      "correct": 0,
+      "reference": "Luke 19:1–4",
+      "explanation": "Zacchaeus climbed the tree so he could see Jesus.",
+      "category": "People"
+    },
+    {
+      "prompt": "Where was Jesus born?",
+      "options": ["Bethlehem", "Nazareth", "Capernaum", "Jericho"],
+      "correct": 0,
+      "reference": "Luke 2:4–7",
+      "explanation": "Jesus was born in Bethlehem.",
+      "category": "Places"
+    },
+    {
+      "prompt": "Who spoke to the crowd on the day of Pentecost?",
+      "options": ["Peter", "Paul", "John", "Stephen"],
+      "correct": 0,
+      "reference": "Acts 2:14–41",
+      "explanation": "Peter addressed the crowd after the Spirit came.",
+      "category": "Early Church"
+    },
+    {
+      "prompt": "Who asked God for wisdom to lead the people?",
+      "options": ["Solomon", "David", "Samuel", "Saul"],
+      "correct": 0,
+      "reference": "1 Kings 3:5–12",
+      "explanation": "Solomon asked for an understanding heart.",
+      "category": "Wisdom"
+    },
+    {
+      "prompt": "Which prophet traveled to Nineveh after being rescued from a great fish?",
+      "options": ["Jonah", "Elijah", "Isaiah", "Amos"],
+      "correct": 0,
+      "reference": "Jonah 3:1–3",
+      "explanation": "Jonah went to Nineveh after his rescue.",
+      "category": "Journeys"
+    }
+  ],
+  "guess-the-bible-story": [
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A warning came before a great flood.",
+        "A large vessel sheltered a family and animals.",
+        "A rainbow followed the waters."
+      ],
+      "options": [
+        "Noah's ark",
+        "The crossing of the sea",
+        "The tower of Babel",
+        "The garden of Eden"
+      ],
+      "correct": 0,
+      "reference": "Genesis 6–9",
+      "explanation": "Noah built the ark before the flood.",
+      "category": "Genesis"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A people fled a ruler in Egypt.",
+        "Water stood apart as they traveled.",
+        "They crossed on dry ground."
+      ],
+      "options": [
+        "The crossing of the Red Sea",
+        "The Jordan crossing",
+        "The flood",
+        "The storm on the lake"
+      ],
+      "correct": 0,
+      "reference": "Exodus 14:15–31",
+      "explanation": "Israel crossed the sea after leaving Egypt.",
+      "category": "Exodus"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A city had strong walls.",
+        "The people marched around it for days.",
+        "The walls fell after a shout."
+      ],
+      "options": [
+        "The fall of Jericho",
+        "The tower of Babel",
+        "The fall of Jerusalem",
+        "The building of Nineveh"
+      ],
+      "correct": 0,
+      "reference": "Joshua 6:1–20",
+      "explanation": "The walls of Jericho fell after Israel marched around them.",
+      "category": "Joshua"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A young shepherd faced a champion.",
+        "He refused heavy armor.",
+        "A stone from a sling brought victory."
+      ],
+      "options": [
+        "David and Goliath",
+        "Samson and the lion",
+        "Jonathan and the Philistines",
+        "Gideon's battle"
+      ],
+      "correct": 0,
+      "reference": "1 Samuel 17:32–50",
+      "explanation": "David defeated Goliath with a sling and stone.",
+      "category": "Kings"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A prophet tried to flee by sea.",
+        "A storm troubled the sailors.",
+        "A great fish swallowed him."
+      ],
+      "options": [
+        "Jonah and the fish",
+        "Noah and the flood",
+        "Paul's shipwreck",
+        "Jesus calms the storm"
+      ],
+      "correct": 0,
+      "reference": "Jonah 1:1–17",
+      "explanation": "Jonah was swallowed by a great fish.",
+      "category": "Prophets"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A faithful man kept praying.",
+        "He was placed among lions.",
+        "He was found unharmed in the morning."
+      ],
+      "options": [
+        "Daniel in the lions' den",
+        "David and the lion",
+        "Elijah in the wilderness",
+        "Samson and the lion"
+      ],
+      "correct": 0,
+      "reference": "Daniel 6:10–23",
+      "explanation": "Daniel survived the lions' den.",
+      "category": "Daniel"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "Three friends would not bow to an image.",
+        "They were thrown into a furnace.",
+        "They emerged unharmed."
+      ],
+      "options": ["The fiery furnace", "The burning bush", "Pentecost", "Elijah on Mount Carmel"],
+      "correct": 0,
+      "reference": "Daniel 3:12–27",
+      "explanation": "Shadrach, Meshach, and Abednego survived the furnace.",
+      "category": "Daniel"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A crowd followed Jesus to a quiet place.",
+        "A boy had a small meal.",
+        "Thousands ate and food remained."
+      ],
+      "options": [
+        "Feeding the five thousand",
+        "The wedding at Cana",
+        "The last supper",
+        "Manna in the wilderness"
+      ],
+      "correct": 0,
+      "reference": "John 6:5–13",
+      "explanation": "Jesus fed the crowd from five loaves and two fish.",
+      "category": "Gospels"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A traveler was attacked on the road.",
+        "Two passersby did not stop.",
+        "A stranger cared for him."
+      ],
+      "options": ["The good Samaritan", "The prodigal son", "The lost sheep", "The rich fool"],
+      "correct": 0,
+      "reference": "Luke 10:30–35",
+      "explanation": "Jesus' parable describes a Samaritan who helped the wounded man.",
+      "category": "Parables"
+    },
+    {
+      "prompt": "Which Bible story is this?",
+      "clues": [
+        "A tomb had been sealed.",
+        "Visitors found its stone moved.",
+        "The risen Jesus appeared to his followers."
+      ],
+      "options": [
+        "The resurrection of Jesus",
+        "The raising of Lazarus",
+        "The empty tomb of Joseph",
+        "The transfiguration"
+      ],
+      "correct": 0,
+      "reference": "Matthew 28:1–10",
+      "explanation": "Jesus rose from the dead and appeared to his followers.",
+      "category": "Gospels"
+    }
+  ],
+  "church-feud": [
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for something people bring to Bible study?",
+      "options": ["A Bible", "A notebook", "A pen", "A water bottle"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "The house board's top answer is a Bible.",
+      "category": "Church Life"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a way to welcome a newcomer?",
+      "options": [
+        "Greet them warmly",
+        "Show them a seat",
+        "Offer a programme",
+        "Introduce a friend"
+      ],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "A warm greeting takes the top spot.",
+      "category": "Welcome"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a church music instrument?",
+      "options": ["Keyboard", "Guitar", "Drums", "Bass"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "The keyboard leads this house board.",
+      "category": "Music"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a Bible story children often act out?",
+      "options": ["Noah's ark", "David and Goliath", "Daniel and the lions", "Jonah and the fish"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Noah's ark is the house board's top pick.",
+      "category": "Stories"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a good team game night snack?",
+      "options": ["Popcorn", "Biscuits", "Fruit", "Crisps"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Popcorn tops this playful house board.",
+      "category": "Game Night"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a way to help at a church event?",
+      "options": ["Set up chairs", "Serve refreshments", "Guide parking", "Clean up"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Setting up chairs is the top answer here.",
+      "category": "Service"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a familiar Sunday greeting?",
+      "options": ["Good morning", "Welcome", "Peace be with you", "Hello"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Good morning leads the greeting board.",
+      "category": "Sunday"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for something a small group might share?",
+      "options": ["Prayer requests", "A meal", "A verse", "A testimony"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Prayer requests top this house board.",
+      "category": "Groups"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a church volunteer role?",
+      "options": ["Usher", "Choir member", "Sound operator", "Greeter"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Usher takes the top spot on this board.",
+      "category": "Service"
+    },
+    {
+      "prompt": "Faith Trivia house board: what is the top answer for a way to remember a verse?",
+      "options": ["Repeat it aloud", "Write it down", "Sing it", "Discuss it"],
+      "correct": 0,
+      "reference": "Faith Trivia house board",
+      "explanation": "Repeating a verse aloud tops the house board.",
+      "category": "Learning"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ export function HomeView({
             <br />
             <span>A lot of faith.</span>
           </h1>
-          <p>Find your spark in a lively Bible Trivia challenge. Ten questions. One fun run.</p>
+          <p>Pick a Bible game, play solo, or bring friends into a lively group challenge.</p>
           <button className="arcade-button" onClick={onGames}>
             Explore the games <span aria-hidden="true">→</span>
           </button>
@@ -43,7 +43,7 @@ export function HomeView({
             title="Bible Trivia"
             category="Biblical Games"
             icon="✦"
-            description="Ten quick questions from across Scripture."
+            description="Choose a timed Scripture challenge."
             playable
             actionLabel="Play game →"
             onPlay={onPlay}

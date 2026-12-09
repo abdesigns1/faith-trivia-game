@@ -1,4 +1,4 @@
-import type { Difficulty } from "./game-library";
+import { gameCatalog, type Difficulty, type PlayableMode } from "./game-catalog";
 
 export type GameRules = {
   difficulty: Difficulty;
@@ -12,8 +12,8 @@ export const DEFAULT_GAME_RULES: GameRules = {
   time_limit_seconds: 20,
 };
 
-export function maxQuestionsForMode(mode: "bible-trivia" | "who-am-i") {
-  return mode === "bible-trivia" ? 50 : 10;
+export function maxQuestionsForMode(mode: PlayableMode) {
+  return gameCatalog[mode].maxQuestions;
 }
 
 export function parseGameRules(

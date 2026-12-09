@@ -20,8 +20,8 @@ export function useCloudRoom(onOpen: () => void, onError: (error: unknown) => vo
       });
       if (error) throw error;
       if (action === "leave_room") {
-        localStorage.removeItem(CLOUD_KEY);
-        setSnapshot(null);
+        if (localStorage.getItem(CLOUD_KEY) === body.id) localStorage.removeItem(CLOUD_KEY);
+        setSnapshot((current) => (current?.session_id === body.id ? null : current));
         return data as LocalSnapshot;
       }
       const next = data as unknown as LocalSnapshot;

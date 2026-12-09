@@ -23,6 +23,8 @@ Make church-friendly games easy to start and enjoyable for adults and young adul
 
 **8 December scope update:** The owner requested selectable Easy, Medium, and Hard levels, a visible challenge path, and an additional Bible game during local testing. The current localhost build includes a playable clue-reveal version of Who Am I?, three level settings, and a three-milestone journey. These additions do not replace the P0 multiplayer reliability gate or the planned persistent Supabase implementation.
 
+**Additional library update:** Complete the Scripture, Spin the Wheel, Guess the Bible Story, and Church Feud now have playable ten-question starter banks for solo and private rooms. Spin the Wheel reveals a random Bible category for each round. Church Feud uses curated house-board answers; an actual congregation survey workflow remains future work.
+
 **Later:** team battle, projector presentation, public matchmaking, tournaments, custom church question banks, achievements, chat, native apps. A “Coming soon” card must not lead to a broken setup flow.
 
 ## Functional requirements

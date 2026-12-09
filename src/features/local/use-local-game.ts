@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { SoloSnapshot } from "@/features/solo/types";
+import type { PlayableMode } from "@/features/games/game-catalog";
 
 export type RoomPlayer = {
   name: string;
@@ -13,8 +14,10 @@ export type RoomPlayer = {
 };
 export type LocalSnapshot = Omit<SoloSnapshot, "status"> & {
   status: SoloSnapshot["status"] | "lobby";
-  mode: "bible-trivia" | "who-am-i";
+  mode: PlayableMode;
   difficulty: "easy" | "medium" | "hard";
+  solo?: boolean;
+  category?: string;
   time_limit_seconds?: number;
   room_code?: string;
   host: boolean;

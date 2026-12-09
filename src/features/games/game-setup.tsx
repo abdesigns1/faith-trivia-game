@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Difficulty, PlayableMode } from "./game-library";
+import { gameCatalog } from "./game-catalog";
 import { GameRulesFields } from "./game-rules-fields";
 import { maxQuestionsForMode, parseGameRules, type GameRules } from "./game-rules";
 import { JourneyView, type Journey } from "./journey";
@@ -35,7 +36,7 @@ export function GameSetup({
   const [name, setName] = useState(playerName);
   const [code, setCode] = useState(inviteCode);
   const [roomError, setRoomError] = useState("");
-  const title = mode === "who-am-i" ? "Who Am I?" : "Bible Trivia";
+  const game = gameCatalog[mode];
   const maxQuestions = maxQuestionsForMode(mode);
   const soloRules = parseGameRules(difficulty, questionCount, timeLimit, maxQuestions);
   const submitRoom = (action: "create" | "join") => {
@@ -59,12 +60,8 @@ export function GameSetup({
         ← All games
       </button>
       <span className="eyebrow">GAME SETUP</span>
-      <h1>{title}</h1>
-      <p className="lead">
-        {mode === "who-am-i"
-          ? "Discover people from the Bible as new clues appear."
-          : "Answer Scripture questions and build your score."}
-      </p>
+      <h1>{game.title}</h1>
+      <p className="lead">{game.description}</p>
       <div className="panel setup-panel">
         <h2>How would you like to play?</h2>
         <div className="play-mode-grid">

@@ -177,6 +177,14 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
     void local.run("solo", { mode, name, ...rules });
   };
 
+  const startCloudSolo = async (mode: PlayableMode, rules: GameRules, name: string) => {
+    game.clear();
+    local.clear();
+    cloud.clear();
+    setPlaySource("cloud");
+    await cloud.command("create_solo", { mode, name, ...rules });
+  };
+
   const chooseSolo = (mode: PlayableMode, rules: GameRules) => {
     if (mode === "bible-trivia" && (player.user || localName)) {
       void withAuthBusy(async () => {
@@ -186,11 +194,11 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
         await game.start(rules);
       });
     } else if (player.user || localName) {
-      if (process.env.NODE_ENV !== "development") {
-        setMessage("This solo mode is not available online yet. Try Bible Trivia on Easy.");
-        return;
-      }
-      startLocalSolo(mode, rules, player.nickname || localName || "Player");
+      void withAuthBusy(async () => {
+        const name = player.nickname || localName || "Player";
+        if (!player.user) await player.quickPlay(name);
+        await startCloudSolo(mode, rules, name);
+      });
     } else {
       setPlayAfterAuth(true);
       setPendingSolo({ mode, rules });
@@ -264,10 +272,9 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
         local.clear();
         setPlaySource("remote");
         await game.start(pendingSolo?.rules ?? DEFAULT_GAME_RULES);
-      } else if (process.env.NODE_ENV === "development") {
-        startLocalSolo(pendingSolo!.mode, pendingSolo!.rules, nickname);
       } else {
-        setMessage("This solo mode is not available online yet. Try Bible Trivia on Easy.");
+        await player.quickPlay(nickname);
+        await startCloudSolo(pendingSolo!.mode, pendingSolo!.rules, nickname);
       }
       setPendingSolo(null);
     });
@@ -287,9 +294,12 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
         if (pendingSolo.mode === "bible-trivia") {
           setPlaySource("remote");
           await game.start(pendingSolo.rules);
-        } else if (process.env.NODE_ENV === "development")
-          startLocalSolo(pendingSolo.mode, pendingSolo.rules, name || localName || "Player");
-        else setMessage("This solo mode is not available online yet. Try Bible Trivia on Easy.");
+        } else
+          await startCloudSolo(
+            pendingSolo.mode,
+            pendingSolo.rules,
+            player.nickname || name || localName || "Player",
+          );
       } else setView("home");
       setPlayAfterAuth(false);
       setPendingSolo(null);
@@ -384,21 +394,64 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
           onGames={() => setView("games")}
         />
       )}
-      {view === "play" && playSource === "cloud" && cloud.snapshot && (
-        <RoomView
-          snapshot={cloud.snapshot}
-          seconds={cloud.seconds}
-          busy={busy}
-          onAction={(action, body) => (
-            action === "answer" ? sound.arm() : undefined,
-            cloud.run(action, { id: cloud.snapshot!.session_id, ...body })
-          )}
-          onGames={() => {
-            cloud.clear();
-            setView("games");
-          }}
-        />
-      )}
+      {view === "play" &&
+        playSource === "cloud" &&
+        cloud.snapshot &&
+        (cloud.snapshot.solo ? (
+          <SoloGameView
+            snapshot={cloud.snapshot as SoloSnapshot}
+            seconds={cloud.seconds}
+            busy={busy}
+            guest={false}
+            mode={cloud.snapshot.mode}
+            category={cloud.snapshot.category}
+            autoAdvance
+            onSubmit={(option) => (
+              sound.arm(),
+              void cloud.run("answer", { id: cloud.snapshot!.session_id, option })
+            )}
+            onAdvance={() => {}}
+            onReplay={() => {
+              const previous = cloud.snapshot!;
+              void withAuthBusy(async () =>
+                startCloudSolo(
+                  previous.mode,
+                  {
+                    difficulty: previous.difficulty,
+                    question_count: previous.question_count,
+                    time_limit_seconds: previous.time_limit_seconds ?? 20,
+                  },
+                  player.nickname || localName || "Player",
+                ),
+              );
+            }}
+            onLeave={() => {
+              const id = cloud.snapshot!.session_id;
+              void cloud.command("leave_room", { id }).catch(onError);
+              cloud.clear();
+              setView("games");
+            }}
+            onGames={() => {
+              cloud.clear();
+              setView("games");
+            }}
+            onSaveProgress={() => setView("account")}
+          />
+        ) : (
+          <RoomView
+            snapshot={cloud.snapshot}
+            seconds={cloud.seconds}
+            busy={busy}
+            onAction={(action, body) => (
+              action === "answer" ? sound.arm() : undefined,
+              cloud.run(action, { id: cloud.snapshot!.session_id, ...body })
+            )}
+            onGames={() => {
+              cloud.clear();
+              setView("games");
+            }}
+          />
+        ))}
       {view === "play" &&
         playSource === "local" &&
         local.snapshot &&

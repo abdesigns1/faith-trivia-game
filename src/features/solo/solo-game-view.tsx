@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { SoloSnapshot } from "./types";
 import { ResultCelebration } from "./result-celebration";
+import { gameCatalog, type PlayableMode } from "@/features/games/game-catalog";
 
 type Props = {
   snapshot: SoloSnapshot;
@@ -16,6 +17,9 @@ type Props = {
   onSaveProgress: () => void;
   onLeave?: () => void;
   room?: boolean;
+  autoAdvance?: boolean;
+  mode?: PlayableMode;
+  category?: string;
 };
 
 export function SoloGameView({
@@ -30,6 +34,9 @@ export function SoloGameView({
   onSaveProgress,
   onLeave,
   room = false,
+  autoAdvance = false,
+  mode = "bible-trivia",
+  category,
 }: Props) {
   const [confirmLeave, setConfirmLeave] = useState(false);
   return (
@@ -65,7 +72,9 @@ export function SoloGameView({
       ) : (
         <>
           <div className="play-top">
-            <span className="eyebrow">{room ? "GROUP GAME" : "BIBLE GAME · SOLO"}</span>
+            <span className="eyebrow">
+              {room ? "GROUP GAME" : "SOLO GAME"} · {gameCatalog[mode].title}
+            </span>
             <div className="play-top-actions">
               <span className="score-chip">★ {snapshot.score}</span>
               {!room && onLeave && (
@@ -106,7 +115,25 @@ export function SoloGameView({
             />
           </div>
           <div className="question-panel">
-            <span className="question-tag">✦ SCRIPTURE CHALLENGE</span>
+            {mode === "spin-the-wheel" && (
+              <div className="wheel-stage" key={snapshot.round_index}>
+                <span className="wheel-disc" aria-hidden="true">
+                  ✦
+                </span>
+                <span>Wheel picked: {category || "Bible challenge"}</span>
+              </div>
+            )}
+            <span className="question-tag">
+              {mode === "complete-the-scripture"
+                ? "▣ FILL THE MISSING WORD"
+                : mode === "guess-the-bible-story"
+                  ? "✧ STORY CLUES"
+                  : mode === "church-feud"
+                    ? "★ FAITH TRIVIA HOUSE BOARD"
+                    : mode === "spin-the-wheel"
+                      ? "◉ WHEEL CHALLENGE"
+                      : "✦ SCRIPTURE CHALLENGE"}
+            </span>
             <h2>{snapshot.prompt}</h2>
             <div className="options">
               {snapshot.options?.map((option) => (
@@ -138,7 +165,7 @@ export function SoloGameView({
               </strong>
               <p>{snapshot.explanation}</p>
               <span>{snapshot.source_reference}</span>
-              {room ? (
+              {room || autoAdvance ? (
                 <p>Next question starts for everyone automatically…</p>
               ) : (
                 <button className="arcade-button full" onClick={onAdvance} disabled={busy}>

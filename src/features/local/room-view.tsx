@@ -6,6 +6,7 @@ import { SoloGameView } from "@/features/solo/solo-game-view";
 import type { SoloSnapshot } from "@/features/solo/types";
 import { ResultCelebration } from "@/features/solo/result-celebration";
 import { RoomSettings } from "./room-settings";
+import { gameCatalog } from "@/features/games/game-catalog";
 
 export function RoomView({
   snapshot,
@@ -73,7 +74,7 @@ export function RoomView({
         <div className="panel room-lobby-panel">
           <div className="room-lobby-topline">
             <span className="room-game-badge">
-              {snapshot.mode === "who-am-i" ? "Who Am I?" : "Bible Trivia"} · {snapshot.difficulty}
+              {gameCatalog[snapshot.mode].title} · {snapshot.difficulty}
             </span>
             <span className="room-count-badge">{snapshot.players.length}/10 players</span>
           </div>
@@ -217,6 +218,8 @@ export function RoomView({
         onReplay={onGames}
         onGames={onGames}
         onSaveProgress={onGames}
+        mode={snapshot.mode}
+        category={snapshot.category}
         room
       />
     </>

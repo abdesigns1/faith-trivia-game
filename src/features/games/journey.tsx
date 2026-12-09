@@ -8,7 +8,7 @@ export function milestones(journey: Journey) {
     { name: "Bright mind", goal: "Score 500 points in one run", done: journey.best >= 500 },
     {
       name: "Faith explorer",
-      goal: "Finish three games across both Bible modes",
+      goal: "Finish three games across two Bible modes",
       done: journey.sessions.length >= 3 && journey.modes.length >= 2,
     },
   ];

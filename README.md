@@ -1,6 +1,6 @@
 # Faith Trivia
 
-A Next.js game app for church game nights. It includes a playable solo Bible Trivia game, guest and account entry, timed rounds, results, and Supabase group rooms for Bible Trivia and Who Am I?. Solo players and group hosts can choose Easy, Medium, or Hard difficulty, up to 50 Bible Trivia questions (10 for Who Am I?), and 5–120 seconds per question. Longer Bible Trivia runs draw from all difficulty banks, starting with the selected level. Solo players can leave an unfinished game. General Knowledge games are planned. See the [project documentation](PROJECT.md).
+A Next.js game app for church game nights. The playable library includes Bible Trivia, Who Am I?, Complete the Scripture, Spin the Wheel, Guess the Bible Story, and Church Feud. Each supports solo and private room play, with guest or account entry, timed rounds, results, and server-controlled scoring. Bible Trivia supports up to 50 distinct questions; the other games have ten-question starter banks. Church Feud uses a curated Faith Trivia house board, not survey data. General Knowledge games are planned. See the [project documentation](PROJECT.md).
 
 ## Local setup
 
@@ -9,7 +9,7 @@ A Next.js game app for church game nights. It includes a playable solo Bible Tri
 3. In Supabase Dashboard → Authentication → Providers → Anonymous Sign-Ins, enable **Anonymous Sign-Ins** for Quick Play and **Manual Linking** for turning a guest into an account. Email sign-in also needs the Email provider enabled. Add `http://localhost:3000/auth/callback` to Auth redirect URLs if email confirmation is enabled.
 4. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000).
 
-The connected project already has the schema and 30 published Bible Trivia questions. Local SQL migrations are in `supabase/migrations`. The game never sends an answer key until its question is closed; the database owns deadlines, scores, and results. Returning to the app can restore the current session. Guests can save their progress from the result or profile screen by adding an email, confirming it, and setting a password on the same player identity. Registered players can review their recent results.
+The connected project has the schema, 50 published Bible Trivia questions, and ten-question starter banks for the new games. Local SQL migrations are in `supabase/migrations`. The game never sends an answer key until its question is closed; the database owns deadlines and scores. Returning to the app can restore the current session. Bible Trivia solo results are saved to account history; the new games currently record journey milestones in this browser. Guests can add an email to their anonymous player identity from the profile screen. Registered players can review their Bible Trivia solo results.
 
 On a phone, use **Add to Home Screen** to open the app in standalone mode with its own icon, safe-area spacing, and bottom navigation. The game still needs an internet connection to reach Supabase.
 
