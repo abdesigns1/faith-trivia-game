@@ -10,7 +10,7 @@ const SESSION_KEY = "faith-trivia-solo-session";
 export function useSoloGame(onOpen: () => void, onError: (error: unknown) => void) {
   const [snapshot, setSnapshot] = useState<SoloSnapshot | null>(null);
   const [busy, setBusy] = useState(false);
-  const [seconds, setSeconds] = useState(20);
+  const [seconds, setSeconds] = useState(10);
 
   const load = useCallback(
     async (id: string) => {

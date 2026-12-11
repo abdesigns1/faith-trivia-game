@@ -9,7 +9,7 @@ export type GameRules = {
 export const DEFAULT_GAME_RULES: GameRules = {
   difficulty: "easy",
   question_count: 10,
-  time_limit_seconds: 20,
+  time_limit_seconds: 10,
 };
 
 export function maxQuestionsForMode(mode: PlayableMode) {

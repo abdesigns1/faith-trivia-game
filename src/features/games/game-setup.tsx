@@ -4,7 +4,12 @@ import { useState } from "react";
 import type { Difficulty, PlayableMode } from "./game-library";
 import { gameCatalog } from "./game-catalog";
 import { GameRulesFields } from "./game-rules-fields";
-import { maxQuestionsForMode, parseGameRules, type GameRules } from "./game-rules";
+import {
+  DEFAULT_GAME_RULES,
+  maxQuestionsForMode,
+  parseGameRules,
+  type GameRules,
+} from "./game-rules";
 import { JourneyView, type Journey } from "./journey";
 
 type Props = {
@@ -32,7 +37,7 @@ export function GameSetup({
 }: Props) {
   const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [questionCount, setQuestionCount] = useState("10");
-  const [timeLimit, setTimeLimit] = useState("20");
+  const [timeLimit, setTimeLimit] = useState(String(DEFAULT_GAME_RULES.time_limit_seconds));
   const [name, setName] = useState(playerName);
   const [code, setCode] = useState(inviteCode);
   const [roomError, setRoomError] = useState("");

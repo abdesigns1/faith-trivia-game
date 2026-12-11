@@ -420,7 +420,8 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
                   {
                     difficulty: previous.difficulty,
                     question_count: previous.question_count,
-                    time_limit_seconds: previous.time_limit_seconds ?? 20,
+                    time_limit_seconds:
+                      previous.time_limit_seconds ?? DEFAULT_GAME_RULES.time_limit_seconds,
                   },
                   player.nickname || localName || "Player",
                 ),
@@ -488,7 +489,8 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
                   {
                     difficulty: local.snapshot!.difficulty,
                     question_count: local.snapshot!.question_count,
-                    time_limit_seconds: local.snapshot!.time_limit_seconds ?? 20,
+                    time_limit_seconds:
+                      local.snapshot!.time_limit_seconds ?? DEFAULT_GAME_RULES.time_limit_seconds,
                   },
                   player.nickname || localName,
                 )
@@ -517,7 +519,8 @@ export function HomeController({ initialInviteCode = "" }: { initialInviteCode?:
             void game.start({
               difficulty: game.snapshot?.difficulty ?? "easy",
               question_count: game.snapshot?.question_count ?? 10,
-              time_limit_seconds: game.snapshot?.time_limit_seconds ?? 20,
+              time_limit_seconds:
+                game.snapshot?.time_limit_seconds ?? DEFAULT_GAME_RULES.time_limit_seconds,
             })
           }
           onLeave={() => {

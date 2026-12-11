@@ -49,7 +49,7 @@ Make church-friendly games easy to start and enjoyable for adults and young adul
 ## Game rules for P0
 
 - One question appears per round with four answer options. The room sees the same options in the same order; question order is fixed when the match starts.
-- Default: 10 questions, 20 seconds each, 100 points for a correct answer, 0 otherwise. Speed bonus is **not** in P0, avoiding timing unfairness on variable connections.
+- Default: 10 questions, 10 seconds each for solo or 20 seconds each for a group room, 100 points for a correct answer, 0 otherwise. Players can edit the timer before play. Speed bonus is **not** in P0, avoiding timing unfairness on variable connections.
 - The server accepts a submission only before the stored round deadline and only once per player. An unanswered round scores 0.
 - After the deadline, show the correct answer and a short explanation, then advance. Result ranking is score descending, then count of correct answers descending; exact ties share rank.
 - Solo and multiplayer use identical answer evaluation. No money, prizes, or purchases are implied.

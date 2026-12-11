@@ -179,7 +179,7 @@ export function runLocalCommand(identity: string, input: Record<string, unknown>
     const difficulty = validDifficulty(input.difficulty);
     const room = action === "create_room";
     const questionCount = room ? 10 : validQuestionCount(input.question_count ?? 10, mode);
-    const timeLimit = room ? 20 : validTimeLimit(input.time_limit_seconds ?? 20);
+    const timeLimit = room ? 20 : validTimeLimit(input.time_limit_seconds ?? 10);
     const code = room ? randomBytes(6).toString("hex").toUpperCase() : undefined;
     const match: Match = {
       id: randomUUID(),
